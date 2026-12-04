@@ -1,0 +1,23 @@
+.colorNode {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+
+    width: 10vw;
+    aspect-ratio: 1;
+
+    input {
+        width: 100%;
+
+        &[type="color"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-color: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+    }
+}
