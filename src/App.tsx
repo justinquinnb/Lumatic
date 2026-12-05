@@ -1,10 +1,10 @@
 import './App.css'
-import ColorNode from "./components/color-node.tsx";
+import SwatchNode from "./components/swatch-node.tsx";
 
 export default function App() {
   return (
     <>
-      <ColorNode />
+      <SwatchNode />
     </>
   )
 }

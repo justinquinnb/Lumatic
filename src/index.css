@@ -10,4 +10,10 @@ html, body {
 
 body {
   margin: 0;
+  font-family: Roboto Variable, sans-serif;
+}
+
+.color-name {
+  font-weight: bold;
+  font-family: inherit;
 }

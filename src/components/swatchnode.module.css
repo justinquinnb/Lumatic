@@ -1,0 +1,78 @@
+.swatchNode {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: start;
+    background: var(--swatch-color);
+
+    width: 10vw;
+    aspect-ratio: 1;
+    overflow: hidden;
+
+    box-shadow: 0 0 0 transparent;
+    transition: box-shadow 0.1s ease-in-out;
+
+    input, p {
+        position: relative;
+        z-index: 1;
+    }
+
+    input {
+        width: 100%;
+    }
+
+    &:hover {
+        box-shadow: 0 0 12px var(--swatch-color);
+    }
+
+    .editNameButton, .editNameInput {
+        background: transparent;
+        border: none;
+        color: var(--text-color);
+        width: 100%;
+        overflow-wrap: anywhere;
+        hyphens: auto;
+        font-size: 2rem;
+    }
+
+    .editNameButton {
+        text-align: left;
+    }
+
+    .editNameInput {
+        field-sizing: content;
+        resize: none;
+
+        &:focus {
+            outline: none;
+            box-shadow: none;
+        }
+    }
+
+    .colorCode {
+        color: var(--text-color);
+    }
+}
+
+.selectorButton {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.colorPicker {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+}
