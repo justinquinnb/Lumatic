@@ -1,3 +1,25 @@
+:root {
+  --node-hover-box-shadow: 0 0 12px;
+  --default-transition: 0.1s ease-in-out;
+
+  --black: #0D0D0D;
+  --dark-gray: #1A1A1A;
+  --light-gray: #D9D9D9;
+  --white: #E6E6E6;
+
+  --page-color: var(--white);
+  --container-color: var(--light-gray);
+  --text-color: var(--black);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-color: var(--dark-gray);
+    --container-color: var(--black);
+    --text-color: var(--white);
+  }
+}
+
 * {
   box-sizing: border-box;
   padding: 0;
@@ -6,6 +28,7 @@
 
 html, body {
   width: 100%;
+  background-color: var(--page-color);
 }
 
 body {

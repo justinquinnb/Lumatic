@@ -1,4 +1,9 @@
 .swatchNode {
+    display: flex;
+    align-items: center;
+}
+
+.swatch {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -9,9 +14,11 @@
     width: 10vw;
     aspect-ratio: 1;
     overflow: hidden;
+    padding: 0.2rem;
 
     box-shadow: 0 0 0 transparent;
-    transition: box-shadow 0.1s ease-in-out;
+    transition: box-shadow var(--default-transition);
+    --edit-icon-opacity: 0;
 
     input, p {
         position: relative;
@@ -23,21 +30,42 @@
     }
 
     &:hover {
-        box-shadow: 0 0 12px var(--swatch-color);
+        box-shadow: var(--node-hover-box-shadow) var(--swatch-color);
+        --edit-icon-opacity: 1;
     }
 
     .editNameButton, .editNameInput {
         background: transparent;
         border: none;
-        color: var(--text-color);
+        color: var(--swatch-text-color);
         width: 100%;
         overflow-wrap: anywhere;
         hyphens: auto;
         font-size: 2rem;
+
+        .colorName {
+            cursor: text;
+        }
+
+        &:hover {
+            color: hsl(from var(--swatch-text-color) h s calc(l + 10));
+        }
     }
 
     .editNameButton {
         text-align: left;
+        --edit-icon-opacity: 0;
+
+        &:hover {
+            --edit-icon-opacity: 1;
+        }
+
+        .editIcon {
+            margin-left: .4ch;
+            cursor: pointer;
+            opacity: var(--edit-icon-opacity);
+            transition: opacity var(--default-transition);
+        }
     }
 
     .editNameInput {
@@ -51,7 +79,7 @@
     }
 
     .colorCode {
-        color: var(--text-color);
+        color: var(--swatch-text-color);
     }
 }
 

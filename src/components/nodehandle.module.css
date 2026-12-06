@@ -1,0 +1,21 @@
+.nodeHandle {
+    position: relative;
+    width: 24px;
+    height: 80px;
+    z-index: 10;
+    transition: opacity var(--default-transition);
+
+    .handleShape {
+        fill: var(--container-color);
+        cursor: grab;
+    }
+
+    .icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: var(--text-color);
+        pointer-events: none;
+    }
+}

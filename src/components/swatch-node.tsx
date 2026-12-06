@@ -1,15 +1,19 @@
 import styles from "./swatchnode.module.css";
 import {useRef, useState} from "react";
 import {getFgFromBg, getRandomHexCode} from "../utils/color.ts";
+import {Edit} from "@material-symbols-svg/react/outlined";
+import NodeHandle from "./node-handle.tsx";
 
 export default function SwatchNode() {
   const [colorCode, setColorCode] = useState(getRandomHexCode());
   const [colorName, setColorName] = useState<string>("Color 1");
+  const [fgColorCode, setFgColorCode] = useState(getFgFromBg(colorCode));
   const [prevNonBlankColorName, setPrevNonBlankColorName] = useState<string>(colorName);
 
   const colorInputRef = useRef<HTMLInputElement>(null);
   const editNameButtonRef = useRef<HTMLButtonElement>(null);
   const colorNameInputRef = useRef<HTMLTextAreaElement>(null);
+  const swatchRef = useRef<HTMLDivElement>(null);
 
   const openColorPicker = () => {
     colorInputRef.current?.click();
@@ -25,7 +29,7 @@ export default function SwatchNode() {
   }
 
   const onColorNameEnter = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (event.key === "Enter") {
+    if (event.key === "Enter" || event.key === "Tab" || event.key === "Escape") {
       colorNameInputRef.current?.blur();
       endColorNameInput();
     }
@@ -46,44 +50,51 @@ export default function SwatchNode() {
     setColorName(event.currentTarget.value);
   }
 
+  const onColorInput = (event: React.InputEvent<HTMLInputElement>) => {
+    setColorCode(event.currentTarget.value);
+    setFgColorCode(getFgFromBg(event.currentTarget.value));
+  }
+
   return (
       <div className={styles.swatchNode}
            style={{
              "--swatch-color": colorCode,
-             "--text-color": getFgFromBg(colorCode, 0.05, 0.95)
+             "--swatch-text-color": fgColorCode
            } as React.CSSProperties}>
-        <button
-            className={styles.selectorButton}
-            onClick={openColorPicker}
-            aria-label="Choose swatch color"
-        />
-        <input
-            ref={colorInputRef}
-            type="color"
-            value={colorCode}
-            onInput={(event) => setColorCode(event.currentTarget.value)}
-            className={styles.colorPicker}
-            hidden
-        />
+        <NodeHandle nodeRef={swatchRef} />
+        <div className={styles.swatch} ref={swatchRef}>
+          <button
+              className={styles.selectorButton}
+              onClick={openColorPicker}
+              aria-label="Choose swatch color"
+          />
+          <input
+              ref={colorInputRef}
+              type="color"
+              value={colorCode}
+              onInput={onColorInput}
+              className={styles.colorPicker}
+              hidden
+          />
 
-        <p className={styles.colorCode}>{colorCode}</p>
+          <p className={styles.colorCode}>{colorCode}</p>
 
-        <button
-            className={`${styles.editNameButton} color-name`}
-            aria-label="Edit color name"
-            onClick={startColorNameInput}
-            ref={editNameButtonRef}
-        >
-          <p>{colorName}</p>
-          {/*  edit icon */}
-        </button>
-        <textarea name={"test"} maxLength={16} required placeholder={colorName}
-                  ref={colorNameInputRef}
-                  className={`${styles.editNameInput} color-name`}
-                  value={colorName}
-                  onInput={onColorNameInput}
-                  onKeyDown={onColorNameEnter}
-                  onBlur={endColorNameInput} hidden/>
+          <button
+              className={`${styles.editNameButton} color-name`}
+              aria-label="Edit color name"
+              onClick={startColorNameInput}
+              ref={editNameButtonRef}
+          >
+            <p className={styles.colorName}>{colorName} <Edit width={24} height={24} className={styles.editIcon}/></p>
+          </button>
+          <textarea name={"test"} maxLength={16} required placeholder={colorName}
+                    ref={colorNameInputRef}
+                    className={`${styles.editNameInput} ${styles.colorName} color-name`}
+                    value={colorName}
+                    onInput={onColorNameInput}
+                    onKeyDown={onColorNameEnter}
+                    onBlur={endColorNameInput} hidden/>
+        </div>
       </div>
   )
 }
