@@ -1,5 +1,5 @@
 import styles from "./swatchnode.module.css";
-import {useRef, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import {getFgFromBg, getRandomHexCode} from "../utils/color.ts";
 import {Edit} from "@material-symbols-svg/react/outlined";
 import NodeHandle from "./node-handle.tsx";
@@ -9,23 +9,30 @@ export default function SwatchNode() {
   const [colorName, setColorName] = useState<string>("Color 1");
   const [fgColorCode, setFgColorCode] = useState(getFgFromBg(colorCode));
   const [prevNonBlankColorName, setPrevNonBlankColorName] = useState<string>(colorName);
+  const [isEditingColorName, setIsEditingColorName] = useState(false);
 
   const colorInputRef = useRef<HTMLInputElement>(null);
-  const editNameButtonRef = useRef<HTMLButtonElement>(null);
+  const staticColorNameRef = useRef<HTMLButtonElement>(null);
   const colorNameInputRef = useRef<HTMLTextAreaElement>(null);
   const swatchRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isEditingColorName) return;
+
+    const colorNameInput = colorNameInputRef.current;
+    if (!colorNameInput) return;
+
+    colorNameInput.focus();
+    const len = colorNameInput.value.length;
+    colorNameInput.setSelectionRange(len, len);
+  }, [isEditingColorName]);
 
   const openColorPicker = () => {
     colorInputRef.current?.click();
   }
 
   const startColorNameInput = () => {
-    editNameButtonRef.current?.setAttribute("hidden", "");
-    colorNameInputRef.current?.removeAttribute("hidden");
-
-    colorNameInputRef.current?.focus();
-    colorNameInputRef.current?.setSelectionRange(
-        colorNameInputRef.current?.value.length, colorNameInputRef.current?.value.length);
+    setIsEditingColorName(true);
   }
 
   const onColorNameEnter = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -36,8 +43,9 @@ export default function SwatchNode() {
   }
 
   const endColorNameInput = () => {
-    editNameButtonRef.current?.removeAttribute("hidden");
-    colorNameInputRef.current?.setAttribute("hidden", "");
+    if (!isEditingColorName) return;
+
+    setIsEditingColorName(false);
 
     if (colorName !== "") {
       setPrevNonBlankColorName(colorName);
@@ -59,15 +67,11 @@ export default function SwatchNode() {
       <div className={styles.swatchNode}
            style={{
              "--swatch-color": colorCode,
-             "--swatch-text-color": fgColorCode
+             "--text-color": fgColorCode
            } as React.CSSProperties}>
-        <NodeHandle nodeRef={swatchRef} />
+        <NodeHandle nodeRef={swatchRef}/>
         <div className={styles.swatch} ref={swatchRef}>
-          <button
-              className={styles.selectorButton}
-              onClick={openColorPicker}
-              aria-label="Choose swatch color"
-          />
+          {/* Color Picker Input*/}
           <input
               ref={colorInputRef}
               type="color"
@@ -77,23 +81,48 @@ export default function SwatchNode() {
               hidden
           />
 
-          <p className={styles.colorCode}>{colorCode}</p>
-
+          {/* Swatch Content */}
           <button
-              className={`${styles.editNameButton} color-name`}
-              aria-label="Edit color name"
-              onClick={startColorNameInput}
-              ref={editNameButtonRef}
-          >
-            <p className={styles.colorName}>{colorName} <Edit width={24} height={24} className={styles.editIcon}/></p>
-          </button>
-          <textarea name={"test"} maxLength={16} required placeholder={colorName}
-                    ref={colorNameInputRef}
-                    className={`${styles.editNameInput} ${styles.colorName} color-name`}
-                    value={colorName}
-                    onInput={onColorNameInput}
-                    onKeyDown={onColorNameEnter}
-                    onBlur={endColorNameInput} hidden/>
+              className={styles.openPickerButton}
+              onClick={openColorPicker}
+              aria-label="Choose swatch color"
+          />
+
+          <div className={styles.colorCode}>
+            <span className={styles.colorCodeText}>{colorCode}</span>
+            <button className={`${styles.editColorCodeButton} ${styles.editButton}`}
+                    aria-label="Open color picker"
+                    onClick={openColorPicker}>
+              <Edit width={"1rem"} height={"1rem"} className={styles.editIcon}/>
+            </button>
+          </div>
+
+          <div className={styles.colorName}>
+            {
+              isEditingColorName ?
+                  (
+                      <textarea maxLength={16} required placeholder={colorName} rows={1}
+                                ref={colorNameInputRef}
+                                className={`${styles.colorNameText} ${styles.editableColorName} color-name`}
+                                value={colorName}
+                                onInput={onColorNameInput}
+                                onKeyDown={onColorNameEnter}
+                                onBlur={endColorNameInput}/>
+                  ) : (
+                      <span ref={staticColorNameRef}
+                            className={`${styles.colorNameText} ${styles.staticColorName} color-name`}>
+                        <span>{colorName}</span>
+                        <button
+                            className={`${styles.editColorNameButton} ${styles.editButton}`}
+                            aria-label="Edit color name"
+                            onClick={startColorNameInput}
+                        >
+                          <Edit width={"1.6rem"} height={"1.6rem"} className={styles.editIcon}/>
+                        </button>
+                      </span>
+                  )
+            }
+          </div>
         </div>
       </div>
   )

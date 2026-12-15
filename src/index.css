@@ -17,6 +17,8 @@
     --page-color: var(--dark-gray);
     --container-color: var(--black);
     --text-color: var(--white);
+
+    --min-target-size: 1.5rem;
   }
 }
 

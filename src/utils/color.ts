@@ -12,7 +12,7 @@ export function getRandomHexCode(): string {
  * @param minLuminance the minimum luminance of the foreground color
  * @param maxLuminance the maximum luminance of the foreground color
  */
-export function getFgFromBg(bgHexCode: string, minLuminance: number = 0.05, maxLuminance: number = 0.95) {
+export function getFgFromBg(bgHexCode: string, minLuminance: number = 0.05, maxLuminance: number = 0.90) {
   // Remove the hash if present
   bgHexCode = bgHexCode.replace(/^#/, '');
 
