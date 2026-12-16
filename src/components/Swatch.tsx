@@ -3,8 +3,10 @@ import {useEffect, useRef, useState} from "react";
 import {getFgFromBg, getRandomHexCode} from "../utils/color.ts";
 import {Edit} from "@material-symbols-svg/react/outlined";
 import type SwatchNode from "../types/SwatchNode";
+import {useAppDispatch} from "../store/PaletteStore.ts";
+import {editColorCode, editColorName} from "../store/SwatchNodesSlice.ts";
 
-export default function Swatch({swatch}: {swatch: SwatchNode}) {
+export default function Swatch({swatch}: { swatch: SwatchNode }) {
   const [colorCode, setColorCode] = useState(swatch ? swatch.code : getRandomHexCode());
   const [colorName, setColorName] = useState<string>(swatch ? swatch.name : "New Color");
   const [fgColorCode, setFgColorCode] = useState(getFgFromBg(colorCode));
@@ -15,6 +17,8 @@ export default function Swatch({swatch}: {swatch: SwatchNode}) {
   const staticColorNameRef = useRef<HTMLButtonElement>(null);
   const colorNameInputRef = useRef<HTMLTextAreaElement>(null);
   const swatchRef = useRef<HTMLDivElement>(null);
+
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
     if (!isEditingColorName) return;
@@ -56,6 +60,7 @@ export default function Swatch({swatch}: {swatch: SwatchNode}) {
 
   const onColorNameInput = (event: React.InputEvent<HTMLTextAreaElement>) => {
     setColorName(event.currentTarget.value);
+    dispatch(editColorName({id: swatch.id, name: event.currentTarget.value}));
   }
 
   const onColorInput = (event: React.InputEvent<HTMLInputElement>) => {
@@ -77,6 +82,7 @@ export default function Swatch({swatch}: {swatch: SwatchNode}) {
               type="color"
               value={colorCode}
               onInput={onColorInput}
+              onChange={event => dispatch(editColorCode({id: swatch.id, code: event.currentTarget.value}))}
               className={styles.colorPicker}
               hidden
           />
