@@ -1,10 +1,11 @@
 import './App.css'
-import SwatchNode from "./components/swatch-node.tsx";
+import {useSelector} from "react-redux";
+import SwatchTrack from "./components/SwatchTrack.tsx";
 
 export default function App() {
   return (
     <>
-      <SwatchNode />
+      <SwatchTrack />
     </>
   )
 }

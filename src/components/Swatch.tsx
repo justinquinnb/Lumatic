@@ -1,12 +1,12 @@
-import styles from "./swatchnode.module.css";
+import styles from "./swatch.module.css";
 import {useEffect, useRef, useState} from "react";
 import {getFgFromBg, getRandomHexCode} from "../utils/color.ts";
 import {Edit} from "@material-symbols-svg/react/outlined";
-import NodeHandle from "./node-handle.tsx";
+import type SwatchNode from "../types/SwatchNode";
 
-export default function SwatchNode() {
-  const [colorCode, setColorCode] = useState(getRandomHexCode());
-  const [colorName, setColorName] = useState<string>("Color 1");
+export default function Swatch({swatch}: {swatch: SwatchNode}) {
+  const [colorCode, setColorCode] = useState(swatch ? swatch.code : getRandomHexCode());
+  const [colorName, setColorName] = useState<string>(swatch ? swatch.name : "New Color");
   const [fgColorCode, setFgColorCode] = useState(getFgFromBg(colorCode));
   const [prevNonBlankColorName, setPrevNonBlankColorName] = useState<string>(colorName);
   const [isEditingColorName, setIsEditingColorName] = useState(false);
@@ -69,7 +69,7 @@ export default function SwatchNode() {
              "--swatch-color": colorCode,
              "--text-color": fgColorCode
            } as React.CSSProperties}>
-        <NodeHandle nodeRef={swatchRef}/>
+        {/*<NodeHandle nodeRef={swatchRef}/>*/}
         <div className={styles.swatch} ref={swatchRef}>
           {/* Color Picker Input*/}
           <input
@@ -117,7 +117,7 @@ export default function SwatchNode() {
                             aria-label="Edit color name"
                             onClick={startColorNameInput}
                         >
-                          <Edit width={"1.6rem"} height={"1.6rem"} className={styles.editIcon}/>
+                          <Edit width={"1.3rem"} height={"1.3rem"} className={styles.editIcon}/>
                         </button>
                       </span>
                   )
