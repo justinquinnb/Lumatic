@@ -51,7 +51,7 @@ export default function Swatch({swatch, className}: { swatch: SwatchNode, classN
                 }
               }))}>
             <ColorPickerControl className={`w-full aspect-square`}>
-              <ColorPickerTrigger className={`w-full h-full outline-1`}
+              <ColorPickerTrigger className={`w-full h-full outline-1 cursor-pointer`}
                                   style={{backgroundColor: `hsl(${swatch.color.hue} ${swatch.color.saturation}% ${swatch.color.lightness}%)`}}/>
             </ColorPickerControl>
             <ColorPickerContent>
