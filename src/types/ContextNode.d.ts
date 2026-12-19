@@ -6,6 +6,10 @@ export default interface ContextNode {
 
 export interface NamedState {
   name: string,
+  fgBgPair: FgBgPair
+}
+
+export interface FgBgPair {
   fgColorId: string,
   bgColorId: string
 }

@@ -29,21 +29,21 @@ import {
 } from "@/components/ui/editable.tsx";
 import {Input} from "@/components/ui/input";
 
-export default function Swatch({swatch, className}: { swatch: SwatchNode, className?: string }) {
+export default function ColorSwatch({colorSwatch, className}: { colorSwatch: SwatchNode, className?: string }) {
   const dispatch = useAppDispatch();
 
   return (
       <Card className={`${className} gap-0 p-0 relative`}>
         <CardHeader className={`mb-2 mt-2`}>
-          <CardTitle className={`text-sm text-center`}>{swatch.name}</CardTitle>
+          <CardTitle className={`text-sm text-center`}>{colorSwatch.name}</CardTitle>
         </CardHeader>
         <CardContent className={`p-0`}>
           <ColorPicker
-              value={`hsl(${swatch.color.hue}, ${swatch.color.saturation}%, ${swatch.color.lightness}%)`}
+              value={`hsl(${colorSwatch.color.hue}, ${colorSwatch.color.saturation}%, ${colorSwatch.color.lightness}%)`}
               format={"hsla"} className={`w-full`}
               positioning={{placement: "right"}}
               onValueChange={(details) => dispatch(editColor({
-                id: swatch.id,
+                id: colorSwatch.id,
                 color: {
                   hue: Math.min(359, details.value.getChannelValue("hue")),
                   saturation: details.value.getChannelValue("saturation"),
@@ -52,13 +52,13 @@ export default function Swatch({swatch, className}: { swatch: SwatchNode, classN
               }))}>
             <ColorPickerControl className={`w-full aspect-square`}>
               <ColorPickerTrigger className={`w-full h-full outline-1 cursor-pointer`}
-                                  style={{backgroundColor: `hsl(${swatch.color.hue} ${swatch.color.saturation}% ${swatch.color.lightness}%)`}}/>
+                                  style={{backgroundColor: `hsl(${colorSwatch.color.hue} ${colorSwatch.color.saturation}% ${colorSwatch.color.lightness}%)`}}/>
             </ColorPickerControl>
             <ColorPickerContent>
               <div className={`flex flex-row gap-2`}>
-                <Editable activationMode={"click"} value={swatch.name}
+                <Editable activationMode={"click"} value={colorSwatch.name}
                           onValueChange={(e) => dispatch(editColorName({
-                            id: swatch.id,
+                            id: colorSwatch.id,
                             name: e.value
                           }))}>
                   <EditableArea>
@@ -94,7 +94,7 @@ export default function Swatch({swatch, className}: { swatch: SwatchNode, classN
                     </EditableContext>
                   </EditableControl>
                 </Editable>
-                <Button variant={"destructive"} onClick={() => dispatch(removeSwatch(swatch.id))}>
+                <Button variant={"destructive"} onClick={() => dispatch(removeSwatch(colorSwatch.id))}>
                   <TrashIcon aria-hidden={true} className={`size-4`}/>
                 </Button>
               </div>
