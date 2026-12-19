@@ -1,5 +1,5 @@
 import {Add} from "@material-symbols-svg/react/outlined";
-import {useAppDispatch, useAppSelector} from "../store/PaletteStore.ts";
+import {useAppDispatch, useAppSelector} from "../store/LumaticaStore.ts";
 import Swatch from "./Swatch.tsx";
 import {createNewSwatch, type SwatchNodesState} from "../store/SwatchNodesSlice.ts";
 

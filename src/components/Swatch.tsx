@@ -12,7 +12,7 @@ import {
   ColorPickerView,
 } from "@/components/ui/color-picker";
 import {editColor, editColorName, removeSwatch} from "@/store/SwatchNodesSlice.ts";
-import {useAppDispatch} from "@/store/PaletteStore.ts";
+import {useAppDispatch} from "@/store/LumaticaStore.ts";
 import {NumberInput, NumberInputInput} from "@/components/ui/number-input.tsx";
 import {Button} from "@/components/ui/button.tsx";
 import {CheckIcon, PencilIcon, TrashIcon, XIcon} from "lucide-react";
@@ -27,7 +27,7 @@ import {
   EditablePreview,
   EditableSubmitTrigger
 } from "@/components/ui/editable.tsx";
-import {Input} from "./ui/input";
+import {Input} from "@/components/ui/input";
 
 export default function Swatch({swatch, className}: { swatch: SwatchNode, className?: string }) {
   const dispatch = useAppDispatch();
@@ -86,7 +86,7 @@ export default function Swatch({swatch, className}: { swatch: SwatchNode, classN
                           ) : (
                               <EditableEditTrigger asChild>
                                 <Button aria-label="Edit" size="icon-sm" variant="ghost">
-                                  <PencilIcon aria-hidden="true"/>
+                                  <PencilIcon aria-hidden="true" className={`size-4`}/>
                                 </Button>
                               </EditableEditTrigger>
                           )
@@ -95,7 +95,7 @@ export default function Swatch({swatch, className}: { swatch: SwatchNode, classN
                   </EditableControl>
                 </Editable>
                 <Button variant={"destructive"} onClick={() => dispatch(removeSwatch(swatch.id))}>
-                  <TrashIcon className="h-4 w-4"/>
+                  <TrashIcon aria-hidden={true} className={`size-4`}/>
                 </Button>
               </div>
               <ColorPickerArea xChannel={"saturation"} yChannel={"lightness"}>

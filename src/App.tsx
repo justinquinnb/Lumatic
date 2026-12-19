@@ -1,10 +1,12 @@
 import './App.css'
-import SwatchTrack from "@/components/SwatchTrack.tsx";
+import GraphView from "@/views/GraphView.tsx";
+import SwitcherBar from "@/components/SwitcherBar.tsx";
 
 export default function App() {
   return (
-    <div style={{display: "grid", gridTemplateColumns: "1fr 2fr 2fr"}} className={"w-full h-dvh"}>
-      <SwatchTrack className={"w-full h-full"}/>
-    </div>
+      <main className={"w-full h-dvh"}>
+        <GraphView/>
+        <SwitcherBar className="fixed bottom-4 left-1/2 z-10 translate-x-[-50%]"/>
+      </main>
   )
 }
