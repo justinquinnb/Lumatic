@@ -1,12 +1,13 @@
 import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
 import type SwatchNode from "../types/SwatchNode";
-import {getRandomHexCode} from "../utils/color.ts";
+import type HSLColor from "@/types/HSLColor";
+import {getRandomColor} from "@/utils/color.ts";
 
 export type SwatchNodesState = Record<string, SwatchNode>;
 
 const initialState: SwatchNodesState = {
-  "0": {id: "0", name: "White", code: "#FFFFFF"},
-  "1": {id: "1", name: "Black", code: "#000000"},
+  "0": {id: "0", name: "White", color: {hue: 0, saturation: 0, lightness: 100}},
+  "1": {id: "1", name: "Black", color: {hue: 0, saturation: 0, lightness: 0}},
 };
 
 export const swatchNodesSlice = createSlice({
@@ -25,10 +26,10 @@ export const swatchNodesSlice = createSlice({
         swatchNode.name = action.payload.name;
       }
     },
-    editColorCode(state, action: PayloadAction<{ id: string; code: string }>) {
+    editColor(state, action: PayloadAction<{ id: string; color: HSLColor }>) {
       const swatchNode = state[action.payload.id];
       if (swatchNode) {
-        swatchNode.code = action.payload.code;
+        swatchNode.color = action.payload.color;
       }
     },
     createNewSwatch(state) {
@@ -36,7 +37,7 @@ export const swatchNodesSlice = createSlice({
       const newSwatch: SwatchNode = {
         id: newUUID,
         name: `Color ${Object.keys(state).length + 1}`,
-        code: getRandomHexCode()
+        color: getRandomColor()
       };
       state[newSwatch.id] = newSwatch;
     }
@@ -48,6 +49,6 @@ export const {
   addSwatch,
   removeSwatch,
   editColorName,
-  editColorCode,
+  editColor,
   createNewSwatch
 } = swatchNodesSlice.actions;

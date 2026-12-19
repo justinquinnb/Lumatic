@@ -1,88 +1,145 @@
-import {useEffect} from "react";
 import type SwatchNode from "../types/SwatchNode";
-import {Card, CardContent, CardFooter} from "@/components/ui/card";
+import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
 import {
+  ColorPicker,
   ColorPickerArea,
   ColorPickerAreaThumb,
-  ColorPickerRootProvider,
+  ColorPickerContent,
+  ColorPickerContext,
+  ColorPickerControl,
   ColorPickerSlider,
-  parseColor,
-  useColorPicker,
+  ColorPickerTrigger,
+  ColorPickerView,
 } from "@/components/ui/color-picker";
-import {editColorCode} from "@/store/SwatchNodesSlice.ts";
+import {editColor, editColorName, removeSwatch} from "@/store/SwatchNodesSlice.ts";
 import {useAppDispatch} from "@/store/PaletteStore.ts";
-import {NumberInput, NumberInputGroup, NumberInputInput,} from "@/components/ui/number-input.tsx";
+import {NumberInput, NumberInputInput} from "@/components/ui/number-input.tsx";
+import {Button} from "@/components/ui/button.tsx";
+import {CheckIcon, PencilIcon, TrashIcon, XIcon} from "lucide-react";
+import {
+  Editable,
+  EditableArea,
+  EditableCancelTrigger,
+  EditableContext,
+  EditableControl,
+  EditableEditTrigger,
+  EditableInput,
+  EditablePreview,
+  EditableSubmitTrigger
+} from "@/components/ui/editable.tsx";
+import {Input} from "./ui/input";
 
-type HslChannel = "hue" | "saturation" | "lightness";
-
-export default function Swatch({swatch}: { swatch: SwatchNode }) {
-  const colorPicker = useColorPicker({
-    defaultValue: parseColor(swatch.code),
-    format: "hsla",
-    inline: true,
-  });
+export default function Swatch({swatch, className}: { swatch: SwatchNode, className?: string }) {
   const dispatch = useAppDispatch();
 
-  useEffect(() => {
-    dispatch(
-        editColorCode({
-          id: swatch.id,
-          code: colorPicker.value.toString("hex"),
-        })
-    );
-  }, [colorPicker.value, dispatch, swatch.id]);
-
-  const renderChannelRow = (label: string, channel: HslChannel) => {
-    const channelValue = Math.round(Number(colorPicker.getChannelValue(channel)));
-
-    return (
-        <div className="flex w-full flex-col items-center gap-2">
-          <NumberInput
-              min={0}
-              max={channel === "hue" ? 360 : 100}
-              className="flex w-fit flex-row items-center justify-center"
-              value={String(channelValue)}
-              onValueChange={(details) => {
-                if (!Number.isNaN(details.value)) {
-                  colorPicker.setChannelValue(channel, Number(details.value));
+  return (
+      <Card className={`${className} gap-0 p-0`}>
+        <CardHeader className={`mb-2 mt-2`}>
+          <CardTitle className={`text-sm text-center`}>{swatch.name}</CardTitle>
+        </CardHeader>
+        <CardContent className={`p-0`}>
+          <ColorPicker
+              value={`hsl(${swatch.color.hue}, ${swatch.color.saturation}%, ${swatch.color.lightness}%)`}
+              format={"hsla"} className={`w-full`}
+              positioning={{placement: "right"}}
+              onValueChange={(details) => dispatch(editColor({
+                id: swatch.id,
+                color: {
+                  hue: Math.min(359, details.value.getChannelValue("hue")),
+                  saturation: details.value.getChannelValue("saturation"),
+                  lightness: details.value.getChannelValue("lightness")
                 }
-              }}
-          >
-            {label}
-            <NumberInputGroup>
-              <NumberInputInput
-                  onChange={(event) => {
-                    const raw = event.currentTarget.value;
-                    if (raw.trim() === "") return;
-                    const parsed = Number(raw);
-                    if (!Number.isNaN(parsed)) {
-                      colorPicker.setChannelValue(channel, parsed);
-                    }
-                  }}
-              />
-            </NumberInputGroup>
-          </NumberInput>
-          <ColorPickerSlider channel={channel}/>
-        </div>
-    );
-  };
+              }))}>
+            <ColorPickerControl className={`w-full aspect-square`}>
+              <ColorPickerTrigger className={`w-full h-full outline-1`}
+                                  style={{backgroundColor: `hsl(${swatch.color.hue} ${swatch.color.saturation}% ${swatch.color.lightness}%)`}}/>
+            </ColorPickerControl>
+            <ColorPickerContent>
+              <div className={`flex flex-row gap-2`}>
+                <Editable activationMode={"click"} value={swatch.name}
+                          onValueChange={(e) => dispatch(editColorName({
+                            id: swatch.id,
+                            name: e.value
+                          }))}>
+                  <EditableArea>
+                    <EditableInput asChild>
+                      <Input/>
+                    </EditableInput>
+                    <EditablePreview/>
+                  </EditableArea>
+                  <EditableControl>
+                    <EditableContext>
+                      {(editable) =>
+                          editable.editing ? (
+                              <>
+                                <EditableCancelTrigger asChild>
+                                  <Button aria-label="Cancel" size="icon-sm" variant="ghost">
+                                    <XIcon aria-hidden="true"/>
+                                  </Button>
+                                </EditableCancelTrigger>
+                                <EditableSubmitTrigger asChild>
+                                  <Button aria-label="Save" size="icon-sm" variant="ghost">
+                                    <CheckIcon aria-hidden="true"/>
+                                  </Button>
+                                </EditableSubmitTrigger>
+                              </>
+                          ) : (
+                              <EditableEditTrigger asChild>
+                                <Button aria-label="Edit" size="icon-sm" variant="ghost">
+                                  <PencilIcon aria-hidden="true"/>
+                                </Button>
+                              </EditableEditTrigger>
+                          )
+                      }
+                    </EditableContext>
+                  </EditableControl>
+                </Editable>
+                <Button variant={"destructive"} onClick={() => dispatch(removeSwatch(swatch.id))}>
+                  <TrashIcon className="h-4 w-4"/>
+                </Button>
+              </div>
+              <ColorPickerArea xChannel={"saturation"} yChannel={"lightness"}>
+                <ColorPickerAreaThumb/>
+              </ColorPickerArea>
+              <ColorPickerView format={"hsla"}>
+                <SliderRow label={"H"} channel={"hue"}/>
+                <SliderRow label={"S"} channel={"saturation"}/>
+                <SliderRow label={"L"} channel={"lightness"}/>
+              </ColorPickerView>
+            </ColorPickerContent>
+          </ColorPicker>
+        </CardContent>
+      </Card>
+  );
+}
+
+function SliderRow({label, channel}: {
+  label: string,
+  channel: "hue" | "saturation" | "lightness"
+}) {
+  const maxValue = channel === "hue" ? 359 : 100;
 
   return (
-      <ColorPickerRootProvider value={colorPicker} className="w-1/3">
-        <Card className="w-full">
-          <CardContent className="w-full">
-            <ColorPickerArea className="h-40 w-full">
-              <ColorPickerAreaThumb/>
-            </ColorPickerArea>
-          </CardContent>
-          <CardFooter>
-            <div className="flex w-full flex-col gap-3">
-              {renderChannelRow("H", "hue")}
-              {renderChannelRow("S", "saturation")}
-              {renderChannelRow("L", "lightness")}
-            </div>
-          </CardFooter>
-        </Card>
-      </ColorPickerRootProvider>
-  );
+      <div className={`flex flex-row gap-4 items-center`}>
+        <span className={`text-sm`}>{label}</span>
+        <ColorPickerContext>
+          {(colorPicker) =>
+              <>
+                <ColorPickerSlider channel={channel}/>
+                <NumberInput min={0} max={maxValue} className={`w-[8ch]`}
+                             value={Math.round(colorPicker.value.getChannelValue(channel))}
+                             onValueChange={(details) => {
+                               const next = Number(details.value);
+                               if (!Number.isNaN(next) && details.value !== "") {
+                                 const clamped = Math.min(maxValue, Math.max(0, next));
+                                 colorPicker.setChannelValue(channel, clamped);
+                               }
+                             }}>
+                  <NumberInputInput/>
+                </NumberInput>
+              </>
+          }
+        </ColorPickerContext>
+      </div>
+  )
 }

@@ -21,5 +21,9 @@
   },
   "menuColor": "default",
   "menuAccent": "subtle",
-  "registries": {}
+  "registries": {
+    "@shadcnio": {
+      "url": "https://shadcn.io/r/{name}.json?token=${SHADCNIO_TOKEN}"
+    }
+  }
 }
