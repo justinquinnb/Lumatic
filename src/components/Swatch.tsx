@@ -33,7 +33,7 @@ export default function Swatch({swatch, className}: { swatch: SwatchNode, classN
   const dispatch = useAppDispatch();
 
   return (
-      <Card className={`${className} gap-0 p-0`}>
+      <Card className={`${className} gap-0 p-0 relative`}>
         <CardHeader className={`mb-2 mt-2`}>
           <CardTitle className={`text-sm text-center`}>{swatch.name}</CardTitle>
         </CardHeader>
