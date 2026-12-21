@@ -21,9 +21,9 @@ export default function ColorSwitch({colorSwitch, className}: {
         </CardHeader>
         <CardContent className={`p-0 flex flex-row w-full`}>
           <div className={`aspect-square w-1/2 border-t border-t-accent ${viewSettingsState.paletteTheme === 'light' ? "border-b-blue-600 border-b-8" : ""}`}
-              style={{backgroundColor: `hsl(${lightColor.hue} ${lightColor.saturation}% ${lightColor.lightness}%)`}}/>
+              style={{backgroundColor: `oklch(${lightColor.l} ${lightColor.c} ${lightColor.h})`}}/>
           <div className={`aspect-square w-1/2 border-t border-t-accent ${viewSettingsState.paletteTheme === 'dark' ? "border-b-blue-600 border-b-8" : ""}`}
-              style={{backgroundColor: `hsl(${darkColor.hue} ${darkColor.saturation}% ${darkColor.lightness}%)`}}/>
+              style={{backgroundColor: `oklch(${darkColor.l} ${darkColor.c} ${darkColor.h})`}}/>
         </CardContent>
       </Card>
   )
