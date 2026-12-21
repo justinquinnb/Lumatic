@@ -80,7 +80,7 @@ export default function ColorSwatch({colorSwatch, className}: {
       dispatch(editColor({id: colorSwatch.id, color: parsedData.color}));
 
       // Success toast
-      toast.success((parsedData.name) ? "Imported CSS variable" : "Imported CSS color", {
+      toast.success((parsedData.name) ? "Pasted CSS variable!" : "Pasted CSS color!", {
         description: clipboard
       });
     } catch {

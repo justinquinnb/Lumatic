@@ -34,7 +34,7 @@ export default function NodeMetadataEditor({node, onEditNameAction, removeAction
             <EditableInput asChild>
               <Input/>
             </EditableInput>
-            <EditablePreview/>
+            <EditablePreview className={`font-medium`}/>
           </EditableArea>
           <EditableControl>
             <EditableContext>
