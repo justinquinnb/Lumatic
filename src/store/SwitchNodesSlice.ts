@@ -4,8 +4,8 @@ import type SwitchNode from "@/types/SwitchNode.ts";
 export type SwitchNodesState = Record<string, SwitchNode>;
 
 const initialState: SwitchNodesState = {
-  "0": {id: "0", name: "", lightColorId: "0", darkColorId: "1"},
-  "1": {id: "1", name: "", lightColorId: "1", darkColorId: "0"}
+  "0": {id: "0", name: "Background", lightColorId: "0", darkColorId: "1"},
+  "1": {id: "1", name: "Foreground", lightColorId: "1", darkColorId: "0"}
 };
 
 export const switchNodesSlice = createSlice({
