@@ -1,209 +1,178 @@
 "use client";
 
-import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field";
-import { MinusIcon, PlusIcon } from "lucide-react";
+import {
+  NumberInputControl,
+  NumberInputDecrement as NumberInputDecrementPrimitive,
+  NumberInputGroup as NumberInputGroupPrimitive,
+  NumberInputIncrement as NumberInputIncrementPrimitive,
+  NumberInput as NumberInputPrimitive,
+  NumberInputScrubArea,
+  NumberInputScrubAreaCursor,
+} from "@ui-sdk/react/number-input";
+import { MinusIcon, MoveHorizontalIcon, PlusIcon } from "lucide-react";
 import type React from "react";
-import { createContext, useContext, useId } from "react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field";
+import { inputClassName } from "@/components/ui/input";
+import { inputGroupVariants } from "@/components/ui/input-group";
 
-const NumberInputContext = createContext<{
-  inputId?: string;
-  invalid?: boolean;
-}>({});
+export {
+  createNumberInputController,
+  type NumberInputController,
+  type NumberInputValueChangeReason,
+} from "@ui-sdk/react/number-input";
 
-const stepperClassName = cn(
-  buttonVariants({ variant: "ghost" }),
-  "relative h-8 in-data-[size=lg]:h-9 in-data-[size=sm]:h-7",
-  "rounded-none",
-  "pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11"
-);
+/*
+ * UI SDK's number input: it holds a number (or `null` while empty), shows it
+ * formatted, steps it with the keys, the buttons, the wheel and a scrub, and
+ * submits the bare number through a hidden input. Inside a `Field` it takes
+ * the field's label, description and invalid state. The group is the Input
+ * Group's field, its buttons the group's buttons; a style draws them through
+ * their hooks.
+ */
 
-const isEmpty = (value: number | string | null | undefined) =>
-  value === null || value === undefined || value === "";
+/** A part's props with a class string, merged with the part's own classes. */
+type WithClassName<T> = Omit<T, "className"> & { className?: string };
 
-const toNumber = (value: number | string | null | undefined) => {
-  if (isEmpty(value)) {
-    return null;
-  }
-  const next = typeof value === "number" ? value : Number(value);
-  return Number.isNaN(next) ? null : next;
-};
-
-const toStringValue = (value: number | null) =>
-  value === null ? "" : String(value);
-
-interface NumberInputProps
-  extends Omit<
-    React.ComponentProps<typeof NumberFieldPrimitive.Root>,
-    "defaultValue" | "format" | "onValueChange" | "value"
-  > {
-  allowMouseWheel?: boolean;
-  defaultValue?: number | string;
-  formatOptions?: Intl.NumberFormatOptions;
-  invalid?: boolean;
-  onValueChange?: (details: { value: string }) => void;
+export type NumberInputProps = WithClassName<
+  React.ComponentProps<typeof NumberInputPrimitive>
+> & {
+  /**
+   * The field's height: `sm` is 28px, `md` 32px and `lg` 36px.
+   *
+   * @default "md"
+   */
   size?: "sm" | "md" | "lg";
-  value?: number | string;
-}
+};
 
 export const NumberInput = (props: NumberInputProps) => {
-  const {
-    allowMouseWheel,
-    className,
-    defaultValue,
-    formatOptions,
-    id,
-    invalid,
-    onValueChange,
-    size = "md",
-    value,
-    ...rest
-  } = props;
-  // Base UI keeps the input's id to itself unless it's given one, and the
-  // scrubber's label needs it.
-  const fallbackId = useId();
-  const inputId = id ?? fallbackId;
-  const controlled = value !== undefined;
-  const handleValueChange = (next: number | null) => {
-    onValueChange?.({ value: toStringValue(next) });
-  };
+  const { className, size = "md", ...rest } = props;
 
   return (
-    <NumberInputContext.Provider value={{ inputId, invalid }}>
-      <NumberFieldPrimitive.Root
-        allowWheelScrub={allowMouseWheel}
-        aria-invalid={invalid || undefined}
-        className={cn(
-          "group/number-field",
-          "flex w-full flex-col items-start gap-2",
-          "has-data-[slot=number-field-increment]:has-data-[slot=number-field-decrement]:**:data-[slot=number-field-input]:text-center",
-          className
-        )}
-        data-invalid={invalid || undefined}
-        data-size={size}
-        data-slot="number-field"
-        defaultValue={
-          controlled ? undefined : (toNumber(defaultValue) ?? undefined)
-        }
-        format={formatOptions}
-        id={inputId}
-        onValueChange={handleValueChange}
-        value={controlled ? toNumber(value) : undefined}
-        {...rest}
-      />
-    </NumberInputContext.Provider>
+    <NumberInputPrimitive
+      className={cn(
+        "gap-2 group/number-input flex w-full flex-col items-start",
+        className
+      )}
+      data-size={size}
+      {...rest}
+    />
   );
 };
 
+/** The field: the input with its buttons, drawn as an Input Group. */
 export const NumberInputGroup = (
-  props: React.ComponentProps<typeof NumberFieldPrimitive.Group>
+  props: WithClassName<React.ComponentProps<typeof NumberInputGroupPrimitive>>
 ) => {
   const { className, ...rest } = props;
 
   return (
-    <NumberFieldPrimitive.Group
+    <NumberInputGroupPrimitive
       className={cn(
-        "relative",
-        "w-full",
-        "flex justify-between",
-        "bg-transparent dark:bg-input/30",
-        "text-base",
-        "rounded-lg border border-input shadow-xs/5 ring-ring/32",
-        "transition-shadow",
-        "focus-within:border-primary focus-within:ring-[3px] focus-within:ring-ring/32",
-        "data-disabled:pointer-events-none data-disabled:opacity-64",
-        "in-data-invalid:border-destructive in-data-invalid:ring-[3px] in-data-invalid:ring-destructive/24",
-        "motion-reduce:transition-none!",
+        inputGroupVariants(),
+        "text-base shadow-xs/5 group-data-[size=lg]/number-input:h-9 group-data-[size=sm]/number-input:h-7 has-disabled:[&:not(:has([data-slot=input-group-control]:disabled))]:bg-transparent has-disabled:[&:not(:has([data-slot=input-group-control]:disabled))]:opacity-100 dark:has-disabled:[&:not(:has([data-slot=input-group-control]:disabled))]:bg-input/30",
+        // Between two buttons, the number sits in the middle.
+        "has-data-[slot=number-input-decrement]:has-data-[slot=number-input-increment]:*:data-[slot=input-group-control]:text-center",
         className
       )}
-      data-slot="number-field-group"
       {...rest}
     />
   );
 };
 
-export const NumberInputDecrement = (
-  props: React.ComponentProps<typeof NumberFieldPrimitive.Decrement>
-) => {
-  const { className, children, ...rest } = props;
-
-  return (
-    <NumberFieldPrimitive.Decrement
-      aria-label="Decrement"
-      className={cn(
-        stepperClassName,
-        "rounded-s-[calc(var(--radius-lg)+1px)]",
-        className
-      )}
-      data-slot="number-field-decrement"
-      {...rest}
-    >
-      {children ?? <MinusIcon aria-hidden />}
-    </NumberFieldPrimitive.Decrement>
-  );
-};
-
-export const NumberInputIncrement = (
-  props: React.ComponentProps<typeof NumberFieldPrimitive.Increment>
-) => {
-  const { className, children, ...rest } = props;
-
-  return (
-    <NumberFieldPrimitive.Increment
-      aria-label="Increment"
-      className={cn(
-        stepperClassName,
-        "rounded-e-[calc(var(--radius-lg)+1px)]",
-        className
-      )}
-      data-slot="number-field-increment"
-      {...rest}
-    >
-      {children ?? <PlusIcon aria-hidden />}
-    </NumberFieldPrimitive.Increment>
-  );
-};
-
+/** The text field, which shows the formatted number and takes typing. */
 export const NumberInputInput = (
-  props: React.ComponentProps<typeof NumberFieldPrimitive.Input>
+  props: WithClassName<React.ComponentProps<typeof NumberInputControl>>
 ) => {
   const { className, ...rest } = props;
-  const { invalid } = useContext(NumberInputContext);
 
   return (
-    <NumberFieldPrimitive.Input
-      // Set only when true: an `aria-invalid` of undefined would also clear
-      // the one a Base UI Field gives the input.
-      {...(invalid ? { "aria-invalid": true } : {})}
+    <NumberInputControl
       className={cn(
-        "outline-none dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 disabled:bg-input/50 dark:disabled:bg-input/80 h-8 rounded-lg border bg-transparent px-2.5 py-1 text-base transition-colors file:h-6 file:text-sm file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-sm w-full min-w-0 grow placeholder:text-muted-foreground",
-        "h-8 in-data-[size=lg]:h-9 in-data-[size=sm]:h-7",
-        "tabular-nums",
-        "border-0 bg-transparent shadow-none outline-none ring-0",
-        "focus-visible:ring-0",
+        inputClassName,
+        "rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent flex-1 tabular-nums",
         className
       )}
-      data-slot="number-field-input"
+      // The styles ring the group while its control has focus, by this slot.
+      render={<input data-slot="input-group-control" />}
       {...rest}
     />
   );
 };
 
-export const NumberInputScrubber = (
-  props: React.ComponentProps<typeof NumberFieldPrimitive.ScrubArea>
-) => {
+/** A step button: drawn as the group's icon buttons, at least 44px under a finger. */
+const stepperClassName = cn(
+  buttonVariants({ size: "icon-xs", variant: "ghost" }),
+  "gap-2 text-sm size-6 rounded-[calc(var(--radius)-3px)] p-0 has-[>svg]:p-0 h-full w-8 rounded-none text-foreground first:rounded-s-[calc(var(--radius-lg)-1px)] last:rounded-e-[calc(var(--radius-lg)-1px)] [&.cn-button_svg:not([class*='size-'])]:size-4 flex items-center shadow-none"
+);
+
+type StepperProps = WithClassName<
+  React.ComponentProps<typeof NumberInputDecrementPrimitive>
+>;
+
+/** Steps down once, then repeats while held. Out of the tab order: ArrowDown does the same. */
+export const NumberInputDecrement = (props: StepperProps) => {
   const { className, children, ...rest } = props;
-  const { inputId } = useContext(NumberInputContext);
 
   return (
-    <NumberFieldPrimitive.ScrubArea
-      className={cn("flex cursor-ew-resize", className)}
-      data-slot="number-field-scrubber"
+    <NumberInputDecrementPrimitive
+      aria-label="Decrement"
+      className={cn(stepperClassName, className)}
+      data-size="icon-xs"
+      data-variant="ghost"
       {...rest}
     >
-      <FieldLabel htmlFor={inputId}>{children}</FieldLabel>
-    </NumberFieldPrimitive.ScrubArea>
+      {children ?? <MinusIcon aria-hidden="true" />}
+    </NumberInputDecrementPrimitive>
+  );
+};
+
+/** Steps up once, then repeats while held. Out of the tab order: ArrowUp does the same. */
+export const NumberInputIncrement = (props: StepperProps) => {
+  const { className, children, ...rest } = props;
+
+  return (
+    <NumberInputIncrementPrimitive
+      aria-label="Increment"
+      className={cn(stepperClassName, className)}
+      data-size="icon-xs"
+      data-variant="ghost"
+      {...rest}
+    >
+      {children ?? <PlusIcon aria-hidden="true" />}
+    </NumberInputIncrementPrimitive>
+  );
+};
+
+/**
+ * The field's label as a handle: drag it sideways to change the value, or
+ * press it to focus the input. In a `Field`, the label names the input.
+ */
+export const NumberInputScrubber = (
+  props: WithClassName<
+    Omit<React.ComponentProps<typeof NumberInputScrubArea>, "children">
+  > & {
+    /** The label's text. */
+    children?: React.ReactNode;
+  }
+) => {
+  const { className, children, ...rest } = props;
+
+  return (
+    <NumberInputScrubArea
+      className={cn(
+        "flex cursor-ew-resize touch-none select-none",
+        className
+      )}
+      {...rest}
+    >
+      <FieldLabel className="cursor-ew-resize">{children}</FieldLabel>
+      {/* The pointer is locked and hidden while it scrubs: this stands in,
+          in the page's body, centred on the pointer. */}
+      <NumberInputScrubAreaCursor className="-ms-2 -mt-2 drop-shadow-sm [&_svg]:size-4">
+        <MoveHorizontalIcon aria-hidden="true" />
+      </NumberInputScrubAreaCursor>
+    </NumberInputScrubArea>
   );
 };

@@ -1,5 +1,5 @@
 import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
-import type SwitchNode from "@/types/SwitchNode";
+import type SwitchNode from "@/types/SwitchNode.ts";
 
 export type SwitchNodesState = Record<string, SwitchNode>;
 

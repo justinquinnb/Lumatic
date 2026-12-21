@@ -1,6 +1,6 @@
-export default interface ContextNode {
-  id: string,
-  name: string,
+import type ThemeBuilderNode from "@/types/ThemeBuilderNode.ts";
+
+export default interface ContextNode extends ThemeBuilderNode {
   states: Record<string, FgBgPair>
 }
 

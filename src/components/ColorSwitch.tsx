@@ -1,5 +1,5 @@
 import {useAppSelector} from "@/store/LumaticaStore.ts";
-import type SwitchNode from "@/types/SwitchNode";
+import type SwitchNode from "@/types/SwitchNode.ts";
 import type {ViewSettingsState} from "@/store/ViewSettingsSlice.ts";
 import type {SwatchNodesState} from "@/store/SwatchNodesSlice.ts";
 
@@ -13,9 +13,9 @@ export default function ColorSwitch({colorSwitch, className}: { colorSwitch: Swi
 
   return (
       <>
-        <p>Light In: H:{lightColor.hue} S:{lightColor.saturation} L:{lightColor.lightness}</p>
-        <p>Dark In: H:{darkColor.hue} S:{darkColor.saturation} L:{darkColor.lightness}</p>
-        <p>Output: H:{outputColor.hue} S:{outputColor.saturation} L:{outputColor.lightness}</p>
+        <p>Light In: L:{lightColor.l} C:{lightColor.c} H:{lightColor.h}</p>
+        <p>Dark In: L:{darkColor.l} C:{darkColor.c} H:{darkColor.h}</p>
+        <p>Output: L:{outputColor.l} C:{outputColor.c} H:{outputColor.h}</p>
       </>
   )
 }

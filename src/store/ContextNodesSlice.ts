@@ -1,6 +1,6 @@
 import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
-import type ContextNode from "@/types/ContextNode";
-import type { NamedState } from "@/types/ContextNode";
+import type ContextNode from "@/types/ContextNode.ts";
+import type { NamedState } from "@/types/ContextNode.ts";
 
 export type ContextNodesState = Record<string, ContextNode>;
 
