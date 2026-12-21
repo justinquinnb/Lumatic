@@ -1,13 +1,12 @@
 import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
-import type SwatchNode from "../types/SwatchNode";
-import type HSLColor from "@/types/HSLColor";
-import {getRandomColor} from "@/utils/color.ts";
+import type SwatchNode from "../types/SwatchNode.ts";
+import {type OklchColor, random} from "@colordx/core";
 
 export type SwatchNodesState = Record<string, SwatchNode>;
 
 const initialState: SwatchNodesState = {
-  "0": {id: "0", name: "White", color: {hue: 0, saturation: 0, lightness: 100}},
-  "1": {id: "1", name: "Black", color: {hue: 0, saturation: 0, lightness: 0}},
+  "0": {id: "0", name: "White", color: {l: 1, c: 0, h: 0, alpha: 1}},
+  "1": {id: "1", name: "Black", color: {l: 0, c: 0, h: 0, alpha: 1}},
 };
 
 export const swatchNodesSlice = createSlice({
@@ -26,7 +25,7 @@ export const swatchNodesSlice = createSlice({
         swatchNode.name = action.payload.name;
       }
     },
-    editColor(state, action: PayloadAction<{ id: string; color: HSLColor }>) {
+    editColor(state, action: PayloadAction<{ id: string; color: OklchColor }>) {
       const swatchNode = state[action.payload.id];
       if (swatchNode) {
         swatchNode.color = action.payload.color;
@@ -37,7 +36,7 @@ export const swatchNodesSlice = createSlice({
       const newSwatch: SwatchNode = {
         id: newUUID,
         name: `Color ${Object.keys(state).length + 1}`,
-        color: getRandomColor()
+        color: random().toOklch()
       };
       state[newSwatch.id] = newSwatch;
     }

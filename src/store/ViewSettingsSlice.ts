@@ -1,16 +1,17 @@
 import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
+import type {ColorFormat} from "@colordx/core";
 
 export type ViewSettingsState = {
   paletteTheme: "light" | "dark",
   showColorNames: boolean,
-  colorImportExportFormat: "hex" | "hsl" | "rgb",
+  colorImportExportFormat: ColorFormat,
   selectedView: "graph" | "spatial"
 }
 
 const initialState: ViewSettingsState = {
   paletteTheme: "light",
   showColorNames: true,
-  colorImportExportFormat: "hsl",
+  colorImportExportFormat: "oklch",
   selectedView: "graph"
 };
 
