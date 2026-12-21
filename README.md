@@ -1,75 +1,55 @@
-# React + TypeScript + Vite
+# Lumatic
+A pet peeve turned pet project. Or, more formally, a lightweight web tool to create and visualize 
+accessible color themes for web developers.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Vision
+- Node-based view of themes to easily visualize the flow of colors from swatches to contexts
+- Spatial view of themes to visualize contrast magnitudes between the foreground and background colors of created contexts
+- Accessible contrast tests applied to color contexts in real-time, facilitating manual, live adjustments
+- Contrast solver for existing color palettes to achieve desired accessibility standards
+- Import/export to/from CSS
 
-Currently, two official plugins are available:
+```mermaid
+classDiagram
+    class OklchColor {
+        <<datatype>>
+    }
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+    class Swatch {
+        +String id
+        +String colorName
+        +OklchColor colorCode
+    }
 
-## React Compiler
+    class Switch {
+        +String id
+        +String name
+        +String lightColorId
+        +String darkColorId
+    }
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+    class Context {
+        +String id
+        +String name
+        +String bgColorId
+        +String fgColorId
+    }
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+    Swatch "1" *-- "1" OklchColor : contains
+    Switch "*" ..> "2" Swatch : references by ID
+    Context "*" ..> "0..2" Swatch : may reference by ID
+    Context "*" ..> "0..2" Switch : may reference by ID
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Motivation
+As I've worked on my monochromatic portfolio website, I've found it incredibly tedious to develop a 
+theme that fits my desired, custom color palette while maintaining visual accessibility. 
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Standalone 
+theme generators, visualizers, and accessibility checkers require you to constantly switch tabs as 
+you solve what's effectively a multi-dimensional optimization problem packaged in a different 
+number system. This drove me crazy. 
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+So, as any rational developer does, I sought to fix my personal 
+pet peeve with a brand new pet project. Thus, Lumatic is born: the accessible theme tool for people 
+crazy about colors, built by someone crazy enough to take on yet another side project.
