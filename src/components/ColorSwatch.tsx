@@ -162,7 +162,7 @@ function SliderRow({label, channel, onValueChange, color}: {
         <label className={`text-sm shrink-0`}>{label}</label>
         <Slider value={value * scale} min={0} max={max * scale} step={step * scale}
                 onValueChange={(value) => onValueChange(Number(value) / scale)}
-                className="flex-1 **:data-[slot=slider-thumb]:size-4 **:data-[slot=slider-thumb]:border-accent **:data-[slot=slider-thumb]:bg-[oklch(var(--l)_var(--c)_var(--h))] **:data-[slot=slider-range]:bg-transparent **:data-[slot=slider-track]:h-2 **:data-[slot=slider-track]:bg-(image:--track-bg)"
+                className="flex-1 **:data-[slot=slider-thumb]:size-4 **:data-[slot=slider-thumb]:border-input **:data-[slot=slider-thumb]:bg-[oklch(var(--l)_var(--c)_var(--h))] **:data-[slot=slider-track]:border **:data-[slot=slider-range]:bg-transparent **:data-[slot=slider-track]:h-2 **:data-[slot=slider-track]:bg-(image:--track-bg)"
         />
         <InputGroup className={`shrink-0 w-[7.5ch]`}>
           <NumberInput min={0} max={max * scale} step={step * scale} value={value * scale}
