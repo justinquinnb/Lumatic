@@ -102,7 +102,8 @@ export default function ColorSwitch({colorSwitch, className}: {
                     }>
                   <CopyPlusIcon/> Create Inverse
                 </TooltipTrigger>
-                <TooltipContent className={`bg-background **:data-[slot=tooltip-arrow]:bg-background`}>
+                <TooltipContent
+                    className={`bg-background **:data-[slot=tooltip-arrow]:bg-background`}>
                   <span className={`select-none text-primary`}>Create a new switch whose colors are inverted from this one.</span>
                 </TooltipContent>
               </Tooltip>

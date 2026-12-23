@@ -139,39 +139,38 @@ function SliderRow({label, channel, onValueChange, color}: {
   let step = 1;
   let scale = 1;
   const value = color[channel];
-  let trackGradient = ";"
 
   switch (channel) {
     case "l":
       step = 0.01;
       scale = 100;
-      trackGradient = "**:data-[slot=slider-track]:bg-linear-to-r/oklch **:data-[slot=slider-track]:from-[oklch(0_var(--c)_var(--h))] **:data-[slot=slider-track]:to-[oklch(1_var(--c)_var(--h))]"
       break;
     case "c":
       max = 0.4;
       step = 0.001;
-      trackGradient = "**:data-[slot=slider-track]:bg-linear-to-r/oklch **:data-[slot=slider-track]:from-[oklch(var(--l)_0_var(--h))] **:data-[slot=slider-track]:to-[oklch(var(--l)_0.4_var(--h))]"
       break;
     case "h":
       max = 360;
       step = 1;
-      trackGradient = "**:data-[slot=slider-track]:bg-linear-to-r/longer **:data-[slot=slider-track]:from-[oklch(var(--l)_var(--c)_0)] **:data-[slot=slider-track]:to-[oklch(var(--l)_var(--c)_359.99)]"
   }
+
+  const trackGradientCss = buildTrackGradient(channel, color);
 
   return (
       <div className={`flex flex-row gap-4 items-center`}
-           style={{"--l": color.l, "--c": color.c, "--h": color.h} as React.CSSProperties}>
+           style={{"--l": color.l, "--c": color.c, "--h": color.h, "--track-bg": trackGradientCss,} as React.CSSProperties}>
         <label className={`text-sm shrink-0`}>{label}</label>
         <Slider value={value * scale} min={0} max={max * scale} step={step * scale}
                 onValueChange={(value) => onValueChange(Number(value) / scale)}
-                className={`flex-1 **:data-[slot=slider-thumb]:size-4 **:data-[slot=slider-thumb]:border-accent **:data-[slot=slider-thumb]:bg-[oklch(var(--l)_var(--c)_var(--h))] **:data-[slot=slider-range]:bg-transparent **:data-[slot=slider-track]:h-2 **:data-[slot=slider-track]:bg-linear-to-r/oklch ${trackGradient}`}/>
+                className="flex-1 **:data-[slot=slider-thumb]:size-4 **:data-[slot=slider-thumb]:border-accent **:data-[slot=slider-thumb]:bg-[oklch(var(--l)_var(--c)_var(--h))] **:data-[slot=slider-range]:bg-transparent **:data-[slot=slider-track]:h-2 **:data-[slot=slider-track]:bg-(image:--track-bg)"
+        />
         <InputGroup className={`shrink-0 w-[7.5ch]`}>
           <NumberInput min={0} max={max * scale} step={step * scale} value={value * scale}
                        className={`tabular-nums`} wheel={true}
                        onValueChange={(value) => {
                          if (!Number.isNaN(value) && value) {
                            const scaledVal = value / scale;
-                           const clamped = Math.min(max * scale, Math.max(0, scaledVal));
+                           const clamped = Math.min(max, Math.max(0, scaledVal));
                            onValueChange(clamped);
                          }
                        }}
@@ -235,4 +234,33 @@ function CopyOptions({colorSwatch, preferredOutput, className}: {
         </div>
       </TooltipProvider>
   )
+}
+
+function buildTrackGradient(
+    channel: "l" | "c" | "h",
+    color: OklchColor,
+    stops = 25,
+): string {
+  const parts: string[] = [];
+
+  for (let i = 0; i < stops; i++) {
+    const t = i / (stops - 1);
+    let sample: OklchColor;
+
+    switch (channel) {
+      case "l":
+        sample = { l: t, c: color.c, h: color.h, alpha: 1 };
+        break;
+      case "c":
+        sample = { l: color.l, c: t * 0.4, h: color.h, alpha: 1 };
+        break;
+      case "h":
+        sample = { l: color.l, c: color.c, h: t * 360, alpha: 1 };
+        break;
+    }
+
+    parts.push(`${colordx(sample).toOklchString(4)} ${(t * 100).toFixed(2)}%`);
+  }
+
+  return `linear-gradient(to right, ${parts.join(", ")})`;
 }
