@@ -46,8 +46,8 @@ export default function ColorSwitch({colorSwitch, className}: {
 
   return (
       <Card className={`${className} gap-0 p-0`}>
-          <CardTitle className={`text-sm text-center`}>{colorSwitch.name}</CardTitle>
         <CardHeader className={`py-2`}>
+          <CardTitle className={`text-sm text-center line-clamp-2`}>{colorSwitch.name}</CardTitle>
         </CardHeader>
         <CardContent className={`p-0`}>
           <Popover>

@@ -92,7 +92,7 @@ export default function ColorSwatch({colorSwatch, className}: {
   return (
       <Card className={`${className} gap-0 p-0 relative`}>
         <CardHeader className={`my-2`}>
-          <CardTitle className={`text-sm text-center`}>{colorSwatch.name}</CardTitle>
+          <CardTitle className={`text-sm text-center line-clamp-2`}>{colorSwatch.name}</CardTitle>
         </CardHeader>
         <CardContent className={`p-0`}>
           <Popover>
