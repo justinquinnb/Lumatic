@@ -7,7 +7,7 @@ import NodeMetadataEditor from "@/components/NodeMetadataEditor.tsx";
 import {Popover, PopoverContent, PopoverTrigger} from "@/components/ui/popover.tsx";
 import {Slider} from "@/components/ui/slider.tsx";
 import {InputGroup, InputGroupAddon, InputGroupText} from "@/components/ui/input-group.tsx";
-import type {ColorFormat, OklchColor} from "@colordx/core";
+import {colordx, type ColorFormat, type OklchColor} from "@colordx/core";
 import {Button} from "@/components/ui/button.tsx";
 import {ClipboardPaste, CopyIcon} from "lucide-react";
 import {Separator} from "@/components/ui/separator.tsx";
@@ -97,7 +97,7 @@ export default function ColorSwatch({colorSwatch, className}: {
         <CardContent className={`p-0`}>
           <Popover>
             <PopoverTrigger className={`block aspect-square w-full h-full outline-1 cursor-pointer`}
-                            style={{backgroundColor: `oklch(${colorSwatch.color.l} ${colorSwatch.color.c} ${colorSwatch.color.h})`}}
+                            style={{backgroundColor: colordx(colorSwatch.color).toOklchString(4)}}
             />
             <PopoverContent side={"right"} sideOffset={8}>
               <NodeMetadataEditor node={colorSwatch} onEditNameAction={editColorName}
@@ -113,7 +113,7 @@ export default function ColorSwatch({colorSwatch, className}: {
               </div>
               <Tooltip>
                 <TooltipTrigger render={<Button onClick={() => pasteColorFromClipboard()} />}>
-                  <ClipboardPaste/> Paste CSS
+                  <ClipboardPaste/> Paste Color
                 </TooltipTrigger>
                 <TooltipContent className={`bg-background **:data-[slot=tooltip-arrow]:bg-background`}>
                   <span className={`text-primary`}>Paste any major CSS color format or one assigned to a CSS variable.</span>

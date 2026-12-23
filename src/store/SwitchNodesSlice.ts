@@ -18,6 +18,12 @@ export const switchNodesSlice = createSlice({
     removeSwitch(state, action: PayloadAction<string>) {
       delete state[action.payload];
     },
+    editSwitchName(state, action: PayloadAction<{ id: string; name: string }>) {
+      const switchNode = state[action.payload.id];
+      if (switchNode) {
+        switchNode.name = action.payload.name;
+      }
+    },
     editLightColorId(state, action: PayloadAction<{ id: string; lightColorId: string }>) {
       const switchNode = state[action.payload.id];
       if (switchNode) {
@@ -30,11 +36,11 @@ export const switchNodesSlice = createSlice({
         switchNode.darkColorId = action.payload.darkColorId;
       }
     },
-    createNewSwitch(state, action: PayloadAction<{lightColorId: string; darkColorId: string}>) {
+    createNewSwitch(state, action: PayloadAction<{ name?: string, lightColorId: string; darkColorId: string }>) {
       const newUUID = crypto.randomUUID();
       const newSwitch: SwitchNode = {
         id: newUUID,
-        name: `Switch ${Object.keys(state).length + 1}`,
+        name: (action.payload.name) ? action.payload.name : `Switch ${Object.keys(state).length + 1}`,
         lightColorId: action.payload.lightColorId,
         darkColorId: action.payload.darkColorId,
       };
@@ -46,6 +52,7 @@ export const switchNodesSlice = createSlice({
 export default switchNodesSlice.reducer;
 export const {
   addSwitch,
+  editSwitchName,
   removeSwitch,
   editLightColorId,
   editDarkColorId,
