@@ -12,8 +12,9 @@ import {
   editSwitchName,
   removeSwitch
 } from "@/store/SwitchNodesSlice.ts";
-import {ArrowUpDownIcon, CopyPlusIcon, MoonIcon, SunIcon} from "lucide-react";
+import {ArrowUpDownIcon, CopyPlusIcon, MoonIcon, QuestionMarkIcon, SunIcon} from "lucide-react";
 import type SwatchNode from "@/types/SwatchNode.ts";
+import {UNKNOWN_SWATCH} from "@/types/SwatchNode.ts";
 import {colordx} from "@colordx/core";
 import {
   Combobox,
@@ -31,6 +32,7 @@ import {Button} from "@/components/ui/button.tsx";
 import {Tooltip, TooltipContent, TooltipTrigger} from "@/components/ui/tooltip.tsx";
 import {toast} from "@/components/ui/toast.tsx";
 import {Separator} from "@/components/ui/separator.tsx";
+import {safeColorSwatchClass, safeColorSwatchStyle} from "@/utils/unknown-swatch.ts";
 
 export default function ColorSwitch({colorSwitch, className}: {
   colorSwitch: SwitchNode,
@@ -40,12 +42,14 @@ export default function ColorSwitch({colorSwitch, className}: {
   const viewSettingsState: ViewSettingsState = useAppSelector(state => state.viewSettings);
   const swatchNodes: SwatchNodesState = useAppSelector(state => state.swatchNodes);
 
-  const lightSwatch = swatchNodes[colorSwitch.lightColorId];
-  const darkSwatch = swatchNodes[colorSwitch.darkColorId];
+  const lightSwatch = swatchNodes[colorSwitch.lightColorId] ?? UNKNOWN_SWATCH;
+  const darkSwatch = swatchNodes[colorSwitch.darkColorId] ?? UNKNOWN_SWATCH;
+  const refsUnknownSwatch = swatchNodes[colorSwitch.lightColorId] == undefined || swatchNodes[colorSwitch.darkColorId] == undefined;
   const darkThemeActive = viewSettingsState.paletteTheme === 'dark';
 
   return (
-      <Card className={`${className} gap-0 p-0`}>
+      <Card
+          className={`${className} gap-0 p-0 ${refsUnknownSwatch ? "outline outline-destructive" : ""}`}>
         <CardHeader className={`py-2`}>
           <CardTitle className={`text-sm text-center line-clamp-2`}>{colorSwitch.name}</CardTitle>
         </CardHeader>
@@ -128,9 +132,16 @@ function SwitchSwatch({colorSwatch, forDarkTheme, isDarkTheme, className}: {
   const isSelected = forDarkTheme === isDarkTheme;
 
   return (
+
       <div
-          className={`${className} flex flex-row justify-start items-end aspect-square`}
-          style={{backgroundColor: colordx(colorSwatch.color).toOklchString(4)}}>
+          className={`${className} flex flex-col justify-end items-start aspect-square ${safeColorSwatchClass(colorSwatch)}`}
+          style={safeColorSwatchStyle(colorSwatch, "backgroundColor")}>
+        {colorSwatch.id == UNKNOWN_SWATCH.id ?
+            <div className={`flex grow items-center justify-center w-full`}>
+              <QuestionMarkIcon className={`size-12`}/>
+            </div>
+            : null
+        }
         <div className={`flex flex-row gap-2 w-full justify-start items-center p-2`}
              style={{color: infoFgColor, backgroundColor: infoBgColor.toOklchString(4)}}>
           {forDarkTheme ?
@@ -172,7 +183,7 @@ function SwatchSelector({swatchNodes, selected, onSelect, onSwap}: {
             </Field>
           </div>
           <Button className="h-auto self-stretch shrink-0" onClick={onSwap}>
-            <ArrowUpDownIcon />
+            <ArrowUpDownIcon/>
           </Button>
         </div>
 

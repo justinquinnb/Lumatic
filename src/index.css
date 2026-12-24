@@ -53,6 +53,7 @@
     --color-info-foreground: var(--info-foreground);
     --color-info: var(--info);
     --color-destructive-foreground: var(--destructive-foreground);
+    --color-mid-gray: #808080;
 }
 
 :root {
@@ -160,4 +161,18 @@
     --success-foreground: var(--color-emerald-400);
     --warning: var(--color-amber-500);
     --warning-foreground: var(--color-amber-400);
+}
+
+@utility missing-bg{
+    animation: missingBgPulse 8s linear infinite;
+}
+
+@keyframes missingBgPulse {
+    0%, 100% {
+        background-color: var(--color-mid-gray);
+    }
+
+    50% {
+        background-color: var(--background);
+    }
 }
