@@ -1,10 +1,9 @@
 import type {SwatchNodesState} from "@/store/SwatchNodesSlice.ts";
 import {createNewSwatch} from "@/store/SwatchNodesSlice.ts";
 import {useAppDispatch, useAppSelector} from "@/store/LumaticaStore.ts";
-import {addSwitch, createNewSwitch, type SwitchNodesState} from "@/store/SwitchNodesSlice.ts";
+import {addSwitch, type SwitchNodesState} from "@/store/SwitchNodesSlice.ts";
 import {type ContextNodesState, createNewContext} from "@/store/ContextNodesSlice.ts";
 import NodeTrack from "@/components/NodeTrack.tsx";
-import type SwatchNode from "@/types/SwatchNode.ts";
 import ColorSwatch from "@/components/ColorSwatch.tsx";
 import ColorSwitch from "@/components/ColorSwitch.tsx";
 import ColorContext from "@/components/ColorContext.tsx";
@@ -17,7 +16,6 @@ export default function GraphView() {
   const contextNodes: ContextNodesState = useAppSelector(state => state.contextNodes);
   const dispatch = useAppDispatch();
 
-  const sampleSwitchSwatches: SwatchNode[] = [swatchNodes[0], swatchNodes[1]];
   const sampleContextInputs: SwitchNode[] = [switchNodes[0], switchNodes[1]];
 
   return (

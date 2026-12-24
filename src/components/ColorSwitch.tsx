@@ -40,11 +40,10 @@ export default function ColorSwitch({colorSwitch, className}: {
 }) {
   const dispatch = useAppDispatch();
   const viewSettingsState: ViewSettingsState = useAppSelector(state => state.viewSettings);
-  const swatchNodes: SwatchNodesState = useAppSelector(state => state.swatchNodes);
 
-  const lightSwatch = swatchNodes[colorSwitch.lightColorId] ?? UNKNOWN_SWATCH;
-  const darkSwatch = swatchNodes[colorSwitch.darkColorId] ?? UNKNOWN_SWATCH;
-  const refsUnknownSwatch = swatchNodes[colorSwitch.lightColorId] == undefined || swatchNodes[colorSwitch.darkColorId] == undefined;
+  const lightSwatch = useAppSelector(state => state.swatchNodes[colorSwitch.lightColorId]) ?? UNKNOWN_SWATCH;
+  const darkSwatch = useAppSelector(state => state.swatchNodes[colorSwitch.darkColorId]) ?? UNKNOWN_SWATCH;
+  const refsUnknownSwatch = lightSwatch.id === UNKNOWN_SWATCH.id || darkSwatch.id === UNKNOWN_SWATCH.id;
   const darkThemeActive = viewSettingsState.paletteTheme === 'dark';
 
   return (
@@ -64,7 +63,7 @@ export default function ColorSwitch({colorSwitch, className}: {
             <PopoverContent side={"right"} sideOffset={8}>
               <NodeMetadataEditor node={colorSwitch} onEditNameAction={editSwitchName}
                                   removeAction={removeSwitch}/>
-              <SwatchSelector swatchNodes={swatchNodes}
+              <SwatchSelector
                               selected={{light: lightSwatch, dark: darkSwatch}}
                               onSelect={
                                 {
@@ -153,12 +152,13 @@ function SwitchSwatch({colorSwatch, forDarkTheme, isDarkTheme, className}: {
   )
 }
 
-function SwatchSelector({swatchNodes, selected, onSelect, onSwap}: {
-  swatchNodes: Record<string, SwatchNode>,
+function SwatchSelector({selected, onSelect, onSwap}: {
   selected: { light: SwatchNode, dark: SwatchNode },
   onSelect: { light: (id: string) => void, dark: (id: string) => void },
   onSwap: () => void
 }) {
+  const swatchNodes: SwatchNodesState = useAppSelector(state => state.swatchNodes);
+
   return (
       <>
         <Label htmlFor={"lightCombobox"}>Light Color</Label>
