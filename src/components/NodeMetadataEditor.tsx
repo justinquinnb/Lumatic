@@ -16,17 +16,17 @@ import {useAppDispatch} from "@/store/LumaticaStore.ts";
 import type {PayloadAction} from "@reduxjs/toolkit";
 import {Input} from "@/components/ui/input.tsx";
 
-export default function NodeMetadataEditor({node, onEditNameAction, removeAction}: {
+export default function NodeMetadataEditor({node, onEditName, onRemove}: {
   node: ThemeBuilderNode,
-  onEditNameAction: (subject: ThemeBuilderNode) => PayloadAction<{ id: string; name: string }>,
-  removeAction: (id: string) => PayloadAction<string>
+  onEditName: (subject: ThemeBuilderNode) => PayloadAction<{ id: string; name: string }>,
+  onRemove: (id: string) => PayloadAction<string>
 }) {
   const dispatch = useAppDispatch();
 
   return (
       <div className={`flex flex-row gap-2`}>
         <Editable activationMode={"click"} value={node.name}
-                  onValueChange={(details) => dispatch(onEditNameAction({
+                  onValueChange={(details) => dispatch(onEditName({
                     id: node.id,
                     name: details.value,
                   }))}>
@@ -63,7 +63,7 @@ export default function NodeMetadataEditor({node, onEditNameAction, removeAction
             </EditableContext>
           </EditableControl>
         </Editable>
-        <Button variant={"destructive"} className={`px-0 w-8`} onClick={() => dispatch(removeAction(node.id))}>
+        <Button variant={"destructive"} className={`px-0 w-8`} onClick={() => dispatch(onRemove(node.id))}>
           <TrashIcon aria-hidden={true} />
         </Button>
       </div>

@@ -1,10 +1,7 @@
 import type SwatchNode from "../types/SwatchNode.ts";
-import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
 import {editColor, editColorName, removeSwatch} from "@/store/SwatchNodesSlice.ts";
 import {useAppDispatch, useAppSelector} from "@/store/LumaticaStore.ts";
 import {NumberInput, NumberInputInput} from "@/components/ui/number-input.tsx";
-import NodeMetadataEditor from "@/components/NodeMetadataEditor.tsx";
-import {Popover, PopoverContent, PopoverTrigger} from "@/components/ui/popover.tsx";
 import {Slider} from "@/components/ui/slider.tsx";
 import {InputGroup, InputGroupAddon, InputGroupText} from "@/components/ui/input-group.tsx";
 import {colordx, type ColorFormat, type OklchColor} from "@colordx/core";
@@ -24,6 +21,7 @@ import {
   TooltipTrigger
 } from "@/components/ui/tooltip.tsx";
 import {toast} from "@/components/ui/toast.tsx";
+import NodeCard from "@/components/NodeCard.tsx";
 
 interface SliderRowProps {
   label: string;
@@ -90,42 +88,37 @@ export default function ColorSwatch({colorSwatch, className}: {
   }
 
   return (
-      <Card className={`${className} gap-0 p-0 relative`}>
-        <CardHeader className={`my-2`}>
-          <CardTitle className={`text-sm text-center line-clamp-2`}>{colorSwatch.name}</CardTitle>
-        </CardHeader>
-        <CardContent className={`p-0`}>
-          <Popover>
-            <PopoverTrigger className={`block aspect-square w-full h-full outline-1 cursor-pointer`}
-                            style={{backgroundColor: colordx(colorSwatch.color).toOklchString(4)}}
-            />
-            <PopoverContent side={"right"} sideOffset={8}>
-              <NodeMetadataEditor node={colorSwatch} onEditNameAction={editColorName}
-                                  removeAction={removeSwatch}/>
-              <div className={`flex flex-col gap-2.5`}>
-                {
-                  sliders.map((sliderProps) =>
-                      <SliderRow label={sliderProps.label} channel={sliderProps.channel}
-                                 color={colorSwatch.color} key={sliderProps.label}
-                                 onValueChange={sliderProps.onValueChange}/>
-                  )
-                }
-              </div>
-              <Tooltip>
-                <TooltipTrigger render={<Button onClick={() => pasteColorFromClipboard()} />}>
-                  <ClipboardPaste/> Paste Color
-                </TooltipTrigger>
-                <TooltipContent className={`bg-background **:data-[slot=tooltip-arrow]:bg-background`}>
-                  <span className={`text-primary`}>Paste any major CSS color format or one assigned to a CSS variable.</span>
-                </TooltipContent>
-              </Tooltip>
-              <Separator/>
-              <CopyOptions colorSwatch={colorSwatch}
-                           preferredOutput={viewSettingsState.colorImportExportFormat}/>
-            </PopoverContent>
-          </Popover>
-        </CardContent>
-      </Card>
+      <NodeCard node={colorSwatch} onEditName={editColorName} onRemove={removeSwatch}
+                className={className}
+                popoverContent={(
+                    <>
+                      <div className={`flex flex-col gap-2.5`}>
+                        {
+                          sliders.map((sliderProps) =>
+                              <SliderRow label={sliderProps.label} channel={sliderProps.channel}
+                                         color={colorSwatch.color} key={sliderProps.label}
+                                         onValueChange={sliderProps.onValueChange}/>
+                          )
+                        }
+                      </div>
+                      <Tooltip>
+                        <TooltipTrigger
+                            render={<Button onClick={() => pasteColorFromClipboard()}/>}>
+                          <ClipboardPaste/> Paste Color
+                        </TooltipTrigger>
+                        <TooltipContent
+                            className={`bg-background **:data-[slot=tooltip-arrow]:bg-background`}>
+                          <span className={`text-primary`}>Paste any major CSS color format or one assigned to a CSS variable.</span>
+                        </TooltipContent>
+                      </Tooltip>
+                      <Separator/>
+                      <CopyOptions colorSwatch={colorSwatch}
+                                   preferredOutput={viewSettingsState.colorImportExportFormat}/>
+                    </>
+                )}>
+        <div className={`block aspect-square w-full h-full`}
+             style={{backgroundColor: colordx(colorSwatch.color).toOklchString(4)}}/>
+      </NodeCard>
   );
 }
 
@@ -158,7 +151,12 @@ function SliderRow({label, channel, onValueChange, color}: {
 
   return (
       <div className={`flex flex-row gap-4 items-center`}
-           style={{"--l": color.l, "--c": color.c, "--h": color.h, "--track-bg": trackGradientCss,} as React.CSSProperties}>
+           style={{
+             "--l": color.l,
+             "--c": color.c,
+             "--h": color.h,
+             "--track-bg": trackGradientCss,
+           } as React.CSSProperties}>
         <label className={`text-sm shrink-0`}>{label}</label>
         <Slider value={value * scale} min={0} max={max * scale} step={step * scale}
                 onValueChange={(value) => onValueChange(Number(value) / scale)}
@@ -249,13 +247,13 @@ function buildTrackGradient(
 
     switch (channel) {
       case "l":
-        sample = { l: t, c: color.c, h: color.h, alpha: 1 };
+        sample = {l: t, c: color.c, h: color.h, alpha: 1};
         break;
       case "c":
-        sample = { l: color.l, c: t * 0.4, h: color.h, alpha: 1 };
+        sample = {l: color.l, c: t * 0.4, h: color.h, alpha: 1};
         break;
       case "h":
-        sample = { l: color.l, c: color.c, h: t * 360, alpha: 1 };
+        sample = {l: color.l, c: color.c, h: t * 360, alpha: 1};
         break;
     }
 

@@ -2,9 +2,6 @@ import {useAppDispatch, useAppSelector} from "@/store/LumaticaStore.ts";
 import type SwitchNode from "@/types/SwitchNode";
 import type {ViewSettingsState} from "@/store/ViewSettingsSlice.ts";
 import {type SwatchNodesState} from "@/store/SwatchNodesSlice.ts";
-import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card.tsx";
-import {Popover, PopoverContent, PopoverTrigger} from "@/components/ui/popover.tsx";
-import NodeMetadataEditor from "@/components/NodeMetadataEditor.tsx";
 import {
   createNewSwitch,
   editDarkColorId,
@@ -33,6 +30,7 @@ import {Tooltip, TooltipContent, TooltipTrigger} from "@/components/ui/tooltip.t
 import {toast} from "@/components/ui/toast.tsx";
 import {Separator} from "@/components/ui/separator.tsx";
 import {safeColorSwatchClass, safeColorSwatchStyle} from "@/utils/unknown-swatch.ts";
+import NodeCard from "@/components/NodeCard.tsx";
 
 export default function ColorSwitch({colorSwitch, className}: {
   colorSwitch: SwitchNode,
@@ -47,73 +45,67 @@ export default function ColorSwitch({colorSwitch, className}: {
   const darkThemeActive = viewSettingsState.paletteTheme === 'dark';
 
   return (
-      <Card
-          className={`${className} gap-0 p-0 ${refsUnknownSwatch ? "outline outline-destructive" : ""}`}>
-        <CardHeader className={`py-2`}>
-          <CardTitle className={`text-sm text-center line-clamp-2`}>{colorSwitch.name}</CardTitle>
-        </CardHeader>
-        <CardContent className={`p-0`}>
-          <Popover>
-            <PopoverTrigger className={`flex flex-row w-full outline-1 cursor-pointer`}>
-              <SwitchSwatch colorSwatch={lightSwatch} forDarkTheme={false}
-                            isDarkTheme={darkThemeActive} className={`w-1/2`}/>
-              <SwitchSwatch colorSwatch={darkSwatch} forDarkTheme={true}
-                            isDarkTheme={darkThemeActive} className={`w-1/2`}/>
-            </PopoverTrigger>
-            <PopoverContent side={"right"} sideOffset={8}>
-              <NodeMetadataEditor node={colorSwitch} onEditNameAction={editSwitchName}
-                                  removeAction={removeSwitch}/>
-              <SwatchSelector
-                              selected={{light: lightSwatch, dark: darkSwatch}}
-                              onSelect={
-                                {
-                                  light: (id) => dispatch(editLightColorId({
-                                    id: colorSwitch.id,
-                                    lightColorId: id
-                                  })),
-                                  dark: (id) => dispatch(editDarkColorId({
-                                    id: colorSwitch.id,
-                                    darkColorId: id
-                                  }))
-                                }
-                              }
-                              onSwap={() => {
-                                const pastLightSwatch = lightSwatch;
-                                dispatch(editLightColorId({
-                                  id: colorSwitch.id,
-                                  lightColorId: darkSwatch.id
-                                }));
-                                dispatch(editDarkColorId({
-                                  id: colorSwitch.id,
-                                  darkColorId: pastLightSwatch.id
-                                }));
-                              }}
-              />
-              <Separator/>
-              <Tooltip>
-                <TooltipTrigger
-                    render={
-                      <Button variant={"outline"} className={`text-xs w-full`} onClick={() => {
-                        dispatch(createNewSwitch({
-                          name: colorSwitch.name + " Inverse",
-                          lightColorId: colorSwitch.darkColorId,
-                          darkColorId: colorSwitch.lightColorId
-                        }))
-                        toast("Created inverse of switch!");
-                      }}
+      <NodeCard node={colorSwitch} onEditName={editSwitchName} onRemove={removeSwitch}
+                className={`${className} ${refsUnknownSwatch ? "outline outline-destructive" : ""}`}
+                popoverContent={(
+                    <>
+                      <SwatchSelector
+                          selected={{light: lightSwatch, dark: darkSwatch}}
+                          onSelect={
+                            {
+                              light: (id) => dispatch(editLightColorId({
+                                id: colorSwitch.id,
+                                lightColorId: id
+                              })),
+                              dark: (id) => dispatch(editDarkColorId({
+                                id: colorSwitch.id,
+                                darkColorId: id
+                              }))
+                            }
+                          }
+                          onSwap={() => {
+                            const pastLightSwatch = lightSwatch;
+                            dispatch(editLightColorId({
+                              id: colorSwitch.id,
+                              lightColorId: darkSwatch.id
+                            }));
+                            dispatch(editDarkColorId({
+                              id: colorSwitch.id,
+                              darkColorId: pastLightSwatch.id
+                            }));
+                          }}
                       />
-                    }>
-                  <CopyPlusIcon/> Create Inverse
-                </TooltipTrigger>
-                <TooltipContent
-                    className={`bg-background **:data-[slot=tooltip-arrow]:bg-background`}>
-                  <span className={`select-none text-primary`}>Create a new switch whose colors are inverted from this one.</span>
-                </TooltipContent>
-              </Tooltip>
-            </PopoverContent>
-          </Popover>
-        </CardContent>
-      </Card>
+                      <Separator/>
+                      <Tooltip>
+                        <TooltipTrigger
+                            render={
+                              <Button variant={"outline"} className={`text-xs w-full`}
+                                      onClick={() => {
+                                        dispatch(createNewSwitch({
+                                          name: colorSwitch.name + " Inverse",
+                                          lightColorId: colorSwitch.darkColorId,
+                                          darkColorId: colorSwitch.lightColorId
+                                        }))
+                                        toast("Created inverse of switch!");
+                                      }}
+                              />
+                            }>
+                          <CopyPlusIcon/> Create Inverse
+                        </TooltipTrigger>
+                        <TooltipContent
+                            className={`bg-background **:data-[slot=tooltip-arrow]:bg-background`}>
+                          <span className={`select-none text-primary`}>Create a new switch whose colors are inverted from this one.</span>
+                        </TooltipContent>
+                      </Tooltip>
+                    </>
+                )}>
+        <div className={`flex flex-row w-full`}>
+          <SwitchSwatch colorSwatch={lightSwatch} forDarkTheme={false}
+                        isDarkTheme={darkThemeActive} className={`w-1/2`}/>
+          <SwitchSwatch colorSwatch={darkSwatch} forDarkTheme={true}
+                        isDarkTheme={darkThemeActive} className={`w-1/2`}/>
+        </div>
+      </NodeCard>
   )
 }
 
