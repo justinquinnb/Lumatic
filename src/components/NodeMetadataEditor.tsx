@@ -12,7 +12,7 @@ import {
 import {CheckIcon, PencilIcon, TrashIcon, XIcon} from "lucide-react";
 import {Button} from "@/components/ui/button.tsx";
 import type ThemeBuilderNode from "@/types/ThemeBuilderNode.ts";
-import {useAppDispatch} from "@/store/LumaticaStore.ts";
+import {useAppDispatch} from "@/store/LumaticStore.ts";
 import type {PayloadAction} from "@reduxjs/toolkit";
 import {Input} from "@/components/ui/input.tsx";
 

@@ -1,23 +1,24 @@
 import {type AnyColor, colordx, type ColorFormat, type OklchColor} from "@colordx/core";
 
-export function getColorFormatName(colorFormat: ColorFormat): string {
-  switch (colorFormat) {
-    case 'hex':
-      return 'HEX';
-    case 'rgb':
-      return 'RGB';
-    case 'hsl':
-      return 'HSL';
-    case 'oklab':
-      return 'OkLab';
-    case 'oklch':
-      return 'OkLCH';
-    default:
-      return "Unsupported"
-  }
-}
+export const SUPPORTED_COLOR_FORMATS = [
+  "hex",
+  "hsl",
+  "oklab",
+  "oklch",
+  "rgb",
+] as const satisfies readonly ColorFormat[];
 
-export function formatColorAs(color: AnyColor, format: ColorFormat): string {
+export type SupportedColorFormat = (typeof SUPPORTED_COLOR_FORMATS)[number];
+
+export const SUPPORTED_COLOR_FORMAT_LABELS = {
+  hex: "Hex",
+  hsl: "HSL",
+  oklab: "OkLab",
+  oklch: "OkLCH",
+  rgb: "RGB",
+} as const satisfies Record<SupportedColorFormat, string>;
+
+export function formatColorAs(color: AnyColor, format: SupportedColorFormat): string {
   const source = colordx(color);
 
   switch (format) {

@@ -1,16 +1,17 @@
 import type SwatchNode from "../types/SwatchNode.ts";
 import {editColor, editColorName, removeSwatch} from "@/store/SwatchNodesSlice.ts";
-import {useAppDispatch, useAppSelector} from "@/store/LumaticaStore.ts";
+import {useAppDispatch, useAppSelector} from "@/store/LumaticStore.ts";
 import {NumberInput, NumberInputInput} from "@/components/ui/number-input.tsx";
 import {Slider} from "@/components/ui/slider.tsx";
 import {InputGroup, InputGroupAddon, InputGroupText} from "@/components/ui/input-group.tsx";
-import {colordx, type ColorFormat, type OklchColor} from "@colordx/core";
+import {colordx, type OklchColor} from "@colordx/core";
 import {Button} from "@/components/ui/button.tsx";
 import {ClipboardPaste, CopyIcon} from "lucide-react";
 import {Separator} from "@/components/ui/separator.tsx";
 import {
+  SUPPORTED_COLOR_FORMAT_LABELS,
+  type SupportedColorFormat,
   formatColorAs,
-  getColorFormatName,
   parseCssColor,
   toCssVarName
 } from "@/utils/color-format.ts";
@@ -34,7 +35,7 @@ export default function ColorSwatch({colorSwatch, className}: {
   className?: string
 }) {
   const dispatch = useAppDispatch();
-  const viewSettingsState = useAppSelector(state => state.viewSettings);
+  const preferredColorFormat = useAppSelector(state => state.viewSettings.preferredColorFormat);
 
   const sliders: SliderRowProps[] = [
     {
@@ -113,7 +114,7 @@ export default function ColorSwatch({colorSwatch, className}: {
                       </Tooltip>
                       <Separator/>
                       <CopyOptions colorSwatch={colorSwatch}
-                                   preferredOutput={viewSettingsState.colorImportExportFormat}/>
+                                   preferredOutput={preferredColorFormat}/>
                     </>
                 )}>
         <div className={`block aspect-square w-full h-full`}
@@ -189,7 +190,7 @@ function SliderRow({label, channel, onValueChange, color}: {
 
 function CopyOptions({colorSwatch, preferredOutput, className}: {
   colorSwatch: SwatchNode,
-  preferredOutput: ColorFormat,
+  preferredOutput: SupportedColorFormat,
   className?: string
 }) {
   const formattedColor = formatColorAs(colorSwatch.color, preferredOutput);
@@ -208,7 +209,7 @@ function CopyOptions({colorSwatch, preferredOutput, className}: {
                   }}
                   />
                 }>
-              <CopyIcon/> {getColorFormatName(preferredOutput)} Code
+              <CopyIcon/> {SUPPORTED_COLOR_FORMAT_LABELS[preferredOutput]} Code
             </TooltipTrigger>
             <TooltipContent className={`bg-background **:data-[slot=tooltip-arrow]:bg-background`}>
               <span className={`font-mono select-none text-primary`}>{formattedColor}</span>

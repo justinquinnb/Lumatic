@@ -6,7 +6,7 @@ import viewSettingsReducer from "./ViewSettingsSlice.ts";
 
 import { useDispatch, useSelector } from 'react-redux'
 
-export const lumaticaStore = configureStore({
+export const lumaticStore = configureStore({
   reducer: {
     swatchNodes: swatchNodesReducer,
     switchNodes: switchNodesReducer,
@@ -15,8 +15,8 @@ export const lumaticaStore = configureStore({
   },
 });
 
-export type RootState = ReturnType<typeof lumaticaStore.getState>;
-export type AppDispatch = typeof lumaticaStore.dispatch;
+export type RootState = ReturnType<typeof lumaticStore.getState>;
+export type AppDispatch = typeof lumaticStore.dispatch;
 
 export const getSwatches = (state: RootState) => state.swatchNodes;
 

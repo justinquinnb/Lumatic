@@ -1,4 +1,4 @@
-import {useAppDispatch, useAppSelector} from "@/store/LumaticaStore.ts";
+import {useAppDispatch, useAppSelector} from "@/store/LumaticStore.ts";
 import type SwitchNode from "@/types/SwitchNode";
 import type {ViewSettingsState} from "@/store/ViewSettingsSlice.ts";
 import {type SwatchNodesState} from "@/store/SwatchNodesSlice.ts";

@@ -1,6 +1,6 @@
 import type {SwatchNodesState} from "@/store/SwatchNodesSlice.ts";
 import {createNewSwatch} from "@/store/SwatchNodesSlice.ts";
-import {useAppDispatch, useAppSelector} from "@/store/LumaticaStore.ts";
+import {useAppDispatch, useAppSelector} from "@/store/LumaticStore.ts";
 import {addSwitch, type SwitchNodesState} from "@/store/SwitchNodesSlice.ts";
 import {type ContextNodesState, createNewContext} from "@/store/ContextNodesSlice.ts";
 import NodeTrack from "@/components/NodeTrack.tsx";
