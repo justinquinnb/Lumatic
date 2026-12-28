@@ -23,7 +23,7 @@ export default function NodeCard({
   popoverDefaultOpen?: boolean
   className?: string
 }) {
-  const showNodeNames = useAppSelector(state => state.viewSettings.showNodeNames);
+  const showNodeNames = useAppSelector(state => state.appSettings.showNodeNames);
 
   return (
       <Card className={`${className} gap-0 p-0 relative`}>

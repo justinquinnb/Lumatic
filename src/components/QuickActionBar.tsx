@@ -1,6 +1,6 @@
 import {Separator} from "@/components/ui/separator.tsx";
 import {useAppDispatch, useAppSelector} from "@/store/LumaticStore.ts";
-import {setPaletteTheme, setSelectedView} from "@/store/ViewSettingsSlice.ts";
+import {setPaletteTheme, setSelectedView} from "@/store/AppSettingsSlice.ts";
 import {Tabs, TabsList, TabsTrigger} from "@/components/ui/tabs.tsx";
 import {
   DiagramFlowHorizontalIcon,
@@ -13,8 +13,8 @@ import SettingsPane from "@/components/SettingsPane.tsx";
 import {Button} from "@/components/ui/button.tsx";
 
 export default function QuickActionBar({className}: { className?: string }) {
-  const paletteTheme = useAppSelector(state => state.viewSettings.paletteTheme);
-  const selectedView = useAppSelector(state => state.viewSettings.selectedView);
+  const paletteTheme = useAppSelector(state => state.appSettings.paletteTheme);
+  const selectedView = useAppSelector(state => state.appSettings.selectedView);
   const dispatch = useAppDispatch();
 
   return (

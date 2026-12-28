@@ -4,8 +4,8 @@ import {
   setPreferredColorFormat,
   setShowNodeNames,
   setTestedStandards,
-  setViewSettingsState
-} from "@/store/ViewSettingsSlice.ts";
+  setAppSettingsState
+} from "@/store/AppSettingsSlice.ts";
 import {Button} from "@/components/ui/button.tsx";
 import {MoonIcon, RotateCcwIcon, SunIcon, SunMoonIcon} from "lucide-react";
 import {
@@ -45,7 +45,7 @@ import {
   useComboboxAnchor
 } from "@/components/ui/combobox.tsx";
 import {SUPPORTED_COLOR_FORMAT_LABELS, type SupportedColorFormat} from "@/utils/color-format.ts";
-import {APCA_STANDARDS, type ContrastStandard, WCAG_STANDARDS} from "@/utils/a11y-standard.ts";
+import {APCA_STANDARDS, type ContrastStandard, WCAG_STANDARDS} from "@/utils/contrast-tests.ts";
 
 const preferredColorFormatItems: { value: string; label: string }[] = Object.entries(
     SUPPORTED_COLOR_FORMAT_LABELS
@@ -69,11 +69,11 @@ const appThemeItems: { value: "light" | "dark" | "system"; label: string; icon: 
 ];
 
 export default function SettingsPane({trigger}: { trigger: ReactElement }) {
-  const viewSettingsState = useAppSelector(state => state.viewSettings);
+  const appSettingsState = useAppSelector(state => state.appSettings);
   const dispatch = useAppDispatch();
   const a11yStandardAnchor = useComboboxAnchor();
 
-  const snapshotRef = useRef(viewSettingsState);
+  const snapshotRef = useRef(appSettingsState);
   const cancelRef = useRef(false);
   const [open, setOpen] = useState(false);
 
@@ -81,7 +81,7 @@ export default function SettingsPane({trigger}: { trigger: ReactElement }) {
     if (goingToOpen) {
       setOpen(true);
       cancelRef.current = false;
-      snapshotRef.current = viewSettingsState;
+      snapshotRef.current = appSettingsState;
     }
   }
 
@@ -92,7 +92,7 @@ export default function SettingsPane({trigger}: { trigger: ReactElement }) {
 
   const handleOpenChangeComplete = (goingToOpen: boolean) => {
     if (!goingToOpen && cancelRef.current) {
-      dispatch(setViewSettingsState(snapshotRef.current));
+      dispatch(setAppSettingsState(snapshotRef.current));
     }
   }
 
@@ -131,7 +131,7 @@ export default function SettingsPane({trigger}: { trigger: ReactElement }) {
   }
 
   const selectedAppTheme = appThemeItems.find(
-      (item) => item.value === viewSettingsState.appTheme
+      (item) => item.value === appSettingsState.appTheme
   );
 
   return (
@@ -145,7 +145,7 @@ export default function SettingsPane({trigger}: { trigger: ReactElement }) {
           <div className={`flex flex-col gap-2`}>
             <SettingsGroup title={"Session"} description={"Settings for your current session"}>
               <SettingItem name={"Palette Theme"} description={"Dictates switch node output"}>
-                <SegmentGroup aria-label={"Palette theme"} value={viewSettingsState.paletteTheme}
+                <SegmentGroup aria-label={"Palette theme"} value={appSettingsState.paletteTheme}
                               onValueChange={(next) => {
                                 if (next) dispatch(setPaletteTheme(next))
                               }}>
@@ -158,7 +158,7 @@ export default function SettingsPane({trigger}: { trigger: ReactElement }) {
                 </SegmentGroup>
               </SettingItem>
               <SettingItem name={"Show Node Names"}>
-                <Switch checked={viewSettingsState.showNodeNames} onCheckedChange={(checked) => {
+                <Switch checked={appSettingsState.showNodeNames} onCheckedChange={(checked) => {
                   dispatch(setShowNodeNames(checked))
                 }}/>
               </SettingItem>
@@ -167,7 +167,7 @@ export default function SettingsPane({trigger}: { trigger: ReactElement }) {
                            description={"Persistent, project-specific settings"}>
               <SettingItem name={"Preferred Color Format"}>
                 <Select items={preferredColorFormatItems}
-                        value={viewSettingsState.preferredColorFormat}
+                        value={appSettingsState.preferredColorFormat}
                         onValueChange={handlePrefColorFormatSelection}>
                   <SelectTrigger>
                     <SelectValue/>
@@ -185,7 +185,7 @@ export default function SettingsPane({trigger}: { trigger: ReactElement }) {
                            description={"The standards to check contexts against"}>
                 <Combobox
                     autoHighlight
-                    value={viewSettingsState.testedStandards}
+                    value={appSettingsState.testedStandards}
                     items={groupedStandards}
                     multiple
                     onValueChange={handleUsedStandardsChange}
@@ -228,7 +228,7 @@ export default function SettingsPane({trigger}: { trigger: ReactElement }) {
               <SettingItem name={"App Theme"}
                            description={"Lumatic's theme. Separate from your palette theme."}>
                 <Select items={appThemeItems}
-                        value={viewSettingsState.appTheme}
+                        value={appSettingsState.appTheme}
                         onValueChange={handleAppThemeSelection}>
                   <SelectTrigger className={`inline-flex items-center gap-1`}>
                     {

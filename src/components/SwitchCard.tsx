@@ -1,6 +1,5 @@
 import {useAppDispatch, useAppSelector} from "@/store/LumaticStore.ts";
 import type SwitchNode from "@/types/SwitchNode";
-import type {ViewSettingsState} from "@/store/ViewSettingsSlice.ts";
 import {type SwatchNodesState} from "@/store/SwatchNodesSlice.ts";
 import {
   createNewSwitch,
@@ -37,12 +36,12 @@ export default function SwitchCard({colorSwitch, className}: {
   className?: string
 }) {
   const dispatch = useAppDispatch();
-  const viewSettingsState: ViewSettingsState = useAppSelector(state => state.viewSettings);
+  const paletteTheme = useAppSelector(state => state.appSettings.paletteTheme);
 
   const lightSwatch = useAppSelector(state => state.swatchNodes[colorSwitch.lightColorId]) ?? UNKNOWN_SWATCH;
   const darkSwatch = useAppSelector(state => state.swatchNodes[colorSwitch.darkColorId]) ?? UNKNOWN_SWATCH;
   const refsUnknownSwatch = lightSwatch.id === UNKNOWN_SWATCH.id || darkSwatch.id === UNKNOWN_SWATCH.id;
-  const darkThemeActive = viewSettingsState.paletteTheme === 'dark';
+  const darkThemeActive = paletteTheme === 'dark';
 
   return (
       <NodeCard node={colorSwitch} onEditName={editSwitchName} onRemove={removeSwitch}

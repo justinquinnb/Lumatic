@@ -9,7 +9,7 @@ const initialState: ContextNodesState = {
     id: "0",
     name: "Default Text on Page",
     states: {"base": {bgColorId: "0", fgColorId: "1"}}
-  },
+  }
 };
 
 export const contextNodesSlice = createSlice({
@@ -22,7 +22,7 @@ export const contextNodesSlice = createSlice({
     removeContext(state, action: PayloadAction<string>) {
       delete state[action.payload];
     },
-    editName(state, action: PayloadAction<{ id: string; name: string }>) {
+    editContextName(state, action: PayloadAction<{ id: string; name: string }>) {
       const contextNode = state[action.payload.id];
       if (contextNode) {
         contextNode.name = action.payload.name;
@@ -77,7 +77,7 @@ export default contextNodesSlice.reducer;
 export const {
   addContext,
   removeContext,
-  editName,
+  editContextName,
   addState,
   removeState,
   editStateBg,

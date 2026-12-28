@@ -6,7 +6,7 @@ import {useEffect} from "react";
 import {useAppSelector} from "@/store/LumaticStore.ts";
 
 export default function App() {
-  const appTheme = useAppSelector((state) => state.viewSettings.appTheme);
+  const appTheme = useAppSelector((state) => state.appSettings.appTheme);
 
   useEffect(() => {
     const root = document.documentElement;

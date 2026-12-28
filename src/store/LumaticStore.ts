@@ -2,7 +2,7 @@ import {configureStore} from "@reduxjs/toolkit";
 import swatchNodesReducer from "./SwatchNodesSlice.ts";
 import switchNodesReducer from "./SwitchNodesSlice.ts";
 import contextNodesReducer from "./ContextNodesSlice.ts";
-import viewSettingsReducer from "./ViewSettingsSlice.ts";
+import appSettingsReducer from "./AppSettingsSlice.ts";
 
 import { useDispatch, useSelector } from 'react-redux'
 
@@ -11,7 +11,7 @@ export const lumaticStore = configureStore({
     swatchNodes: swatchNodesReducer,
     switchNodes: switchNodesReducer,
     contextNodes: contextNodesReducer,
-    viewSettings: viewSettingsReducer
+    appSettings: appSettingsReducer
   },
 });
 

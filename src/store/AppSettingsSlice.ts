@@ -1,8 +1,8 @@
 import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
 import type {SupportedColorFormat} from "@/utils/color-format.ts";
-import type {ContrastStandard} from "@/utils/a11y-standard.ts";
+import type {ContrastStandard} from "@/types/a11y.ts";
 
-export type ViewSettingsState = {
+export type AppSettingsState = {
   paletteTheme: "light" | "dark",
   appTheme: "light" | "dark" | "system",
   showNodeNames: boolean,
@@ -11,7 +11,7 @@ export type ViewSettingsState = {
   testedStandards: ContrastStandard[]
 }
 
-const initialState: ViewSettingsState = {
+const initialState: AppSettingsState = {
   paletteTheme: "light",
   appTheme: "system",
   showNodeNames: true,
@@ -20,8 +20,8 @@ const initialState: ViewSettingsState = {
   testedStandards: ["WCAG 2.x AAA"]
 };
 
-export const viewSettingsSlice = createSlice({
-  name: "viewSettings",
+export const appSettingsSlice = createSlice({
+  name: "appSettings",
   initialState,
   reducers: {
     setPaletteTheme(state, action: PayloadAction<"light" | "dark">) {
@@ -39,7 +39,7 @@ export const viewSettingsSlice = createSlice({
     setSelectedView(state, action: PayloadAction<"graph" | "spatial">) {
       state.selectedView = action.payload;
     },
-    setViewSettingsState(state, action: PayloadAction<ViewSettingsState>) {
+    setAppSettingsState(state, action: PayloadAction<AppSettingsState>) {
       Object.assign(state, action.payload);
     },
     addTestedStandard(state, action: PayloadAction<ContrastStandard>) {
@@ -58,15 +58,15 @@ export const viewSettingsSlice = createSlice({
   }
 });
 
-export default viewSettingsSlice.reducer;
+export default appSettingsSlice.reducer;
 export const {
   setPaletteTheme,
   setAppTheme,
   setShowNodeNames,
   setPreferredColorFormat,
   setSelectedView,
-  setViewSettingsState,
+  setAppSettingsState,
   addTestedStandard,
   removeTestedStandard,
   setTestedStandards
-} = viewSettingsSlice.actions;
+} = appSettingsSlice.actions;

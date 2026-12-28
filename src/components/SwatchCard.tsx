@@ -35,7 +35,7 @@ export default function SwatchCard({colorSwatch, className}: {
   className?: string
 }) {
   const dispatch = useAppDispatch();
-  const preferredColorFormat = useAppSelector(state => state.viewSettings.preferredColorFormat);
+  const preferredColorFormat = useAppSelector(state => state.appSettings.preferredColorFormat);
 
   const sliders: SliderRowProps[] = [
     {
