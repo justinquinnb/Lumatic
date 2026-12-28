@@ -9,7 +9,6 @@ import {
   SettingsIcon,
   SunIcon
 } from "lucide-react";
-import {Toggle} from "@/components/ui/toggle.tsx";
 import SettingsPane from "@/components/SettingsPane.tsx";
 import {Button} from "@/components/ui/button.tsx";
 
@@ -35,20 +34,23 @@ export default function QuickActionBar({className}: { className?: string }) {
           </TabsList>
         </Tabs>
         <Separator orientation={"vertical"} className={"h-full"}/>
-        <Toggle pressed={paletteTheme === "dark"} className={"w-[8ch]"}
-                onPressedChange={() => dispatch(setPaletteTheme(paletteTheme === "dark" ? "light" : "dark"))}>
-          {
-            paletteTheme === "dark" ? (
-                <>
-                  <SunIcon className={"size-4"}/> Light
-                </>
-            ) : (
-                <>
-                  <MoonIcon className={"size-4"}/> Dark
-                </>
-            )
-          }
-        </Toggle>
+        <Button
+            variant="outline"
+            className="w-[8ch]"
+            onClick={() =>
+                dispatch(setPaletteTheme(paletteTheme === "dark" ? "light" : "dark"))
+            }
+        >
+          {paletteTheme === "dark" ? (
+              <>
+                <SunIcon className="size-4" aria-hidden="true" /> Light
+              </>
+          ) : (
+              <>
+                <MoonIcon className="size-4" aria-hidden="true" /> Dark
+              </>
+          )}
+        </Button>
         <SettingsPane
             trigger={
               <Button aria-label={"Open settings"} variant={"ghost"}> <SettingsIcon/></Button>}
