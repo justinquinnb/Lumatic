@@ -296,7 +296,7 @@ function SettingsGroup({
       <FieldGroup className={"flex flex-col gap-4"}>
         <div>
           <div className={`flex flex-row justify-between`}>
-            <span className={`text-lg`}>{title}</span>
+            <span className={`text-lg font-medium`}>{title}</span>
             {resetToDefault ?
                 <Button variant={"destructive"} onClick={resetToDefault}>Reset to Default</Button>
                 : null}
