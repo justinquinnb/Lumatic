@@ -3,10 +3,10 @@ import {createNewSwatch} from "@/store/SwatchNodesSlice.ts";
 import {useAppDispatch, useAppSelector} from "@/store/LumaticStore.ts";
 import {addSwitch, type SwitchNodesState} from "@/store/SwitchNodesSlice.ts";
 import {type ContextNodesState, createNewContext} from "@/store/ContextNodesSlice.ts";
-import NodeTrack from "@/components/NodeTrack.tsx";
-import ColorSwatch from "@/components/ColorSwatch.tsx";
-import ColorSwitch from "@/components/ColorSwitch.tsx";
-import ColorContext from "@/components/ColorContext.tsx";
+import NodeTray from "@/components/NodeTray.tsx";
+import SwatchCard from "@/components/SwatchCard.tsx";
+import SwitchCard from "@/components/SwitchCard.tsx";
+import ContextCard from "@/components/ContextCard.tsx";
 import type SwitchNode from "@/types/SwitchNode.ts";
 import {createRandomSwitchNode} from "@/utils/random-dependent-node.ts";
 
@@ -21,30 +21,30 @@ export default function GraphView() {
   return (
       <div className={"w-full h-full"}
            style={{display: "grid", gridTemplateColumns: "1fr 2fr 2fr"}}>
-        <NodeTrack nodeCreator={() => dispatch(createNewSwatch())}
-                   addButtonLabel={"Add new ColorSwatch node"}
-                   className={"w-full h-full"}>
+        <NodeTray nodeCreator={() => dispatch(createNewSwatch())}
+                  addButtonLabel={"Add new SwatchCard node"}
+                  className={"w-full h-full"}>
           {Object.entries(swatchNodes).map(([id, swatchNode]) => (
-              <ColorSwatch key={id} colorSwatch={swatchNode} className={`w-2/5`}/>
+              <SwatchCard key={id} colorSwatch={swatchNode} className={`w-2/5`}/>
           ))}
-        </NodeTrack>
-        <NodeTrack
+        </NodeTray>
+        <NodeTray
             nodeCreator={() => dispatch(addSwitch(createRandomSwitchNode(swatchNodes, switchNodes)))}
             addButtonLabel={"Add new Switch node"} className={"w-full h-full"}>
           {Object.entries(switchNodes).map(([id, switchNode]) => (
-              <ColorSwitch key={id} colorSwitch={switchNode} className={`w-2/5`}/>
+              <SwitchCard key={id} colorSwitch={switchNode} className={`w-2/5`}/>
           ))}
-        </NodeTrack>
-        <NodeTrack nodeCreator={() => dispatch(createNewContext({
+        </NodeTray>
+        <NodeTray nodeCreator={() => dispatch(createNewContext({
           bgColorId: sampleContextInputs[0].lightColorId,
           fgColorId: sampleContextInputs[0].darkColorId
         }))}
-                   addButtonLabel={"Add new Context node"}
-                   className={"w-full h-full"}>
+                  addButtonLabel={"Add new Context node"}
+                  className={"w-full h-full"}>
           {Object.entries(contextNodes).map(([id, contextNode]) => (
-              <ColorContext key={id} colorContext={contextNode} className={`w-2/5`}/>
+              <ContextCard key={id} colorContext={contextNode} className={`w-2/5`}/>
           ))}
-        </NodeTrack>
+        </NodeTray>
       </div>
   )
 }

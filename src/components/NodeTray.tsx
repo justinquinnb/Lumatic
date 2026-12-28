@@ -1,7 +1,7 @@
 import {Add} from "@material-symbols-svg/react";
 import type {ReactNode} from "react";
 
-export default function NodeTrack({children, nodeCreator, addButtonLabel, className}: {
+export default function NodeTray({children, nodeCreator, addButtonLabel, className}: {
   children: ReactNode,
   nodeCreator: () => void,
   addButtonLabel: string,
@@ -9,7 +9,7 @@ export default function NodeTrack({children, nodeCreator, addButtonLabel, classN
 }) {
   return (
       <div
-          className={`${className} flex flex-row flex-wrap items-center content-start gap-4 p-10 
+          className={`${className} flex flex-row flex-wrap items-center justify-center content-start gap-4 p-10 pb-20
           overflow-y-auto scrollbar-thin scroll-smooth scroll-fade scrollbar-gutter-stable 
           scrollbar-track-card scrollbar-thumb-accent`}>
         {children}

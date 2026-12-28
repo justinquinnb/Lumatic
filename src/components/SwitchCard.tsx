@@ -32,7 +32,7 @@ import {Separator} from "@/components/ui/separator.tsx";
 import {safeColorSwatchClass, safeColorSwatchStyle} from "@/utils/unknown-swatch.ts";
 import NodeCard from "@/components/NodeCard.tsx";
 
-export default function ColorSwitch({colorSwitch, className}: {
+export default function SwitchCard({colorSwitch, className}: {
   colorSwitch: SwitchNode,
   className?: string
 }) {

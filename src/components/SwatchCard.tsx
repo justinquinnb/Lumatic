@@ -30,7 +30,7 @@ interface SliderRowProps {
   onValueChange: (value: number) => void;
 }
 
-export default function ColorSwatch({colorSwatch, className}: {
+export default function SwatchCard({colorSwatch, className}: {
   colorSwatch: SwatchNode,
   className?: string
 }) {
