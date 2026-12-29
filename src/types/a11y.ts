@@ -62,4 +62,6 @@ export interface ContrastEvaluation {
   passed: boolean;
 }
 
+export type StateTestResults = Record<ContrastStandard, ContrastEvaluation>;
+
 export const APCA_SIZES = [12, 14, 15, 16, 18, 21, 24, 28, 32, 36, 42, 48, 60, 72] as const;

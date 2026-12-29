@@ -45,7 +45,7 @@ import {
   useComboboxAnchor
 } from "@/components/ui/combobox.tsx";
 import {SUPPORTED_COLOR_FORMAT_LABELS, type SupportedColorFormat} from "@/utils/color-format.ts";
-import {APCA_STANDARDS, type ContrastStandard, WCAG_STANDARDS} from "@/utils/contrast-tests.ts";
+import {APCA_STANDARDS, type ContrastStandard, WCAG_STANDARDS} from "@/types/a11y.ts";
 
 const preferredColorFormatItems: { value: string; label: string }[] = Object.entries(
     SUPPORTED_COLOR_FORMAT_LABELS

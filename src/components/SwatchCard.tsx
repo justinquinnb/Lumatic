@@ -9,10 +9,10 @@ import {Button} from "@/components/ui/button.tsx";
 import {ClipboardPaste, CopyIcon} from "lucide-react";
 import {Separator} from "@/components/ui/separator.tsx";
 import {
-  SUPPORTED_COLOR_FORMAT_LABELS,
-  type SupportedColorFormat,
   formatColorAs,
   parseCssColor,
+  SUPPORTED_COLOR_FORMAT_LABELS,
+  type SupportedColorFormat,
   toCssVarName
 } from "@/utils/color-format.ts";
 import {
@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/tooltip.tsx";
 import {toast} from "@/components/ui/toast.tsx";
 import NodeCard from "@/components/NodeCard.tsx";
+import React, {type CSSProperties} from "react";
 
 interface SliderRowProps {
   label: string;
@@ -157,7 +158,7 @@ function SliderRow({label, channel, onValueChange, color}: {
              "--c": color.c,
              "--h": color.h,
              "--track-bg": trackGradientCss,
-           } as React.CSSProperties}>
+           } as CSSProperties}>
         <label className={`text-sm shrink-0`}>{label}</label>
         <Slider value={value * scale} min={0} max={max * scale} step={step * scale}
                 onValueChange={(value) => onValueChange(Number(value) / scale)}

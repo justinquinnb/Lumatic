@@ -1,11 +1,22 @@
 import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
 import type SwitchNode from "@/types/SwitchNode.ts";
+import type {SwitchInputRef} from "@/types/NodeInputs.ts";
 
 export type SwitchNodesState = Record<string, SwitchNode>;
 
 const initialState: SwitchNodesState = {
-  "0": {id: "0", name: "Background", lightColorId: "0", darkColorId: "1"},
-  "1": {id: "1", name: "Foreground", lightColorId: "1", darkColorId: "0"}
+  "0": {
+    id: "0",
+    name: "Background",
+    lightColor: {id: "0", type: "swatch"},
+    darkColor: {id: "1", type: "swatch"}
+  },
+  "1": {
+    id: "1",
+    name: "Foreground",
+    lightColor: {id: "1", type: "swatch"},
+    darkColor: {id: "0", type: "swatch"}
+  }
 };
 
 export const switchNodesSlice = createSlice({
@@ -24,25 +35,29 @@ export const switchNodesSlice = createSlice({
         switchNode.name = action.payload.name;
       }
     },
-    editLightColorId(state, action: PayloadAction<{ id: string; lightColorId: string }>) {
+    editLightColorId(state, action: PayloadAction<{ id: string; lightColor: SwitchInputRef }>) {
       const switchNode = state[action.payload.id];
       if (switchNode) {
-        switchNode.lightColorId = action.payload.lightColorId;
+        switchNode.lightColor = action.payload.lightColor;
       }
     },
-    editDarkColorId(state, action: PayloadAction<{ id: string; darkColorId: string }>) {
+    editDarkColorId(state, action: PayloadAction<{ id: string; darkColor: SwitchInputRef }>) {
       const switchNode = state[action.payload.id];
       if (switchNode) {
-        switchNode.darkColorId = action.payload.darkColorId;
+        switchNode.darkColor = action.payload.darkColor;
       }
     },
-    createNewSwitch(state, action: PayloadAction<{ name?: string, lightColorId: string; darkColorId: string }>) {
+    createNewSwitch(state, action: PayloadAction<{
+      name?: string,
+      lightColor: SwitchInputRef;
+      darkColor: SwitchInputRef
+    }>) {
       const newUUID = crypto.randomUUID();
       const newSwitch: SwitchNode = {
         id: newUUID,
         name: (action.payload.name) ? action.payload.name : `Switch ${Object.keys(state).length + 1}`,
-        lightColorId: action.payload.lightColorId,
-        darkColorId: action.payload.darkColorId,
+        lightColor: action.payload.lightColor,
+        darkColor: action.payload.darkColor,
       };
       state[newSwitch.id] = newSwitch
     }

@@ -10,7 +10,7 @@ import {
 } from "@/store/SwitchNodesSlice.ts";
 import {ArrowUpDownIcon, CopyPlusIcon, MoonIcon, QuestionMarkIcon, SunIcon} from "lucide-react";
 import type SwatchNode from "@/types/SwatchNode.ts";
-import {UNKNOWN_SWATCH} from "@/types/SwatchNode.ts";
+import {toSwatchRef, UNKNOWN_SWATCH} from "@/types/SwatchNode.ts";
 import {colordx} from "@colordx/core";
 import {
   Combobox,
@@ -30,6 +30,7 @@ import {toast} from "@/components/ui/toast.tsx";
 import {Separator} from "@/components/ui/separator.tsx";
 import {safeColorSwatchClass, safeColorSwatchStyle} from "@/utils/unknown-swatch.ts";
 import NodeCard from "@/components/NodeCard.tsx";
+import type {SwitchInputRef} from "@/types/NodeInputs.ts";
 
 export default function SwitchCard({colorSwitch, className}: {
   colorSwitch: SwitchNode,
@@ -38,8 +39,8 @@ export default function SwitchCard({colorSwitch, className}: {
   const dispatch = useAppDispatch();
   const paletteTheme = useAppSelector(state => state.appSettings.paletteTheme);
 
-  const lightSwatch = useAppSelector(state => state.swatchNodes[colorSwitch.lightColorId]) ?? UNKNOWN_SWATCH;
-  const darkSwatch = useAppSelector(state => state.swatchNodes[colorSwitch.darkColorId]) ?? UNKNOWN_SWATCH;
+  const lightSwatch = useAppSelector(state => state.swatchNodes[colorSwitch.lightColor.id]) ?? UNKNOWN_SWATCH;
+  const darkSwatch = useAppSelector(state => state.swatchNodes[colorSwitch.darkColor.id]) ?? UNKNOWN_SWATCH;
   const refsUnknownSwatch = lightSwatch.id === UNKNOWN_SWATCH.id || darkSwatch.id === UNKNOWN_SWATCH.id;
   const darkThemeActive = paletteTheme === 'dark';
 
@@ -52,13 +53,13 @@ export default function SwitchCard({colorSwitch, className}: {
                           selected={{light: lightSwatch, dark: darkSwatch}}
                           onSelect={
                             {
-                              light: (id) => dispatch(editLightColorId({
+                              light: (ref) => dispatch(editLightColorId({
                                 id: colorSwitch.id,
-                                lightColorId: id
+                                lightColor: ref
                               })),
-                              dark: (id) => dispatch(editDarkColorId({
+                              dark: (ref) => dispatch(editDarkColorId({
                                 id: colorSwitch.id,
-                                darkColorId: id
+                                darkColor: ref
                               }))
                             }
                           }
@@ -66,11 +67,11 @@ export default function SwitchCard({colorSwitch, className}: {
                             const pastLightSwatch = lightSwatch;
                             dispatch(editLightColorId({
                               id: colorSwitch.id,
-                              lightColorId: darkSwatch.id
+                              lightColor: toSwatchRef(darkSwatch)
                             }));
                             dispatch(editDarkColorId({
                               id: colorSwitch.id,
-                              darkColorId: pastLightSwatch.id
+                              darkColor: toSwatchRef(pastLightSwatch)
                             }));
                           }}
                       />
@@ -82,8 +83,8 @@ export default function SwitchCard({colorSwitch, className}: {
                                       onClick={() => {
                                         dispatch(createNewSwitch({
                                           name: colorSwitch.name + " Inverse",
-                                          lightColorId: colorSwitch.darkColorId,
-                                          darkColorId: colorSwitch.lightColorId
+                                          lightColor: colorSwitch.darkColor,
+                                          darkColor: colorSwitch.lightColor
                                         }))
                                         toast("Created inverse of switch!");
                                       }}
@@ -145,7 +146,7 @@ function SwitchSwatch({colorSwatch, forDarkTheme, isDarkTheme, className}: {
 
 function SwatchSelector({selected, onSelect, onSwap}: {
   selected: { light: SwatchNode, dark: SwatchNode },
-  onSelect: { light: (id: string) => void, dark: (id: string) => void },
+  onSelect: { light: (ref: SwitchInputRef) => void, dark: (ref: SwitchInputRef) => void },
   onSwap: () => void
 }) {
   const swatchNodes: SwatchNodesState = useAppSelector(state => state.swatchNodes);
@@ -185,7 +186,7 @@ function SwatchSelector({selected, onSelect, onSwap}: {
 function SwatchCombobox({swatchNodes, selected, onSelect, inputId, inputLabel}: {
   swatchNodes: Record<string, SwatchNode>,
   selected: SwatchNode,
-  onSelect: (id: string) => void,
+  onSelect: (ref: SwitchInputRef) => void,
   inputId: string,
   inputLabel: string
 }) {
@@ -200,7 +201,7 @@ function SwatchCombobox({swatchNodes, selected, onSelect, inputId, inputLabel}: 
                 itemToStringLabel={(node) => node.name}
                 onValueChange={(swatchNode) => {
                   if (swatchNode) {
-                    onSelect(swatchNode.id)
+                    onSelect(toSwatchRef(swatchNode))
                   }
                 }}>
         <div ref={dropdownRef} className={`w-full`}>
