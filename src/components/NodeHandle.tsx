@@ -1,8 +1,9 @@
 import {DragIndicator} from "@material-symbols-svg/react/outlined";
 import styles from "./nodehandle.module.css"
 import {useHover} from "../utils/use-hover.ts";
+import type {RefObject} from "react";
 
-export default function NodeHandle({nodeRef}: {nodeRef: React.RefObject<HTMLDivElement | null>}) {
+export default function NodeHandle({nodeRef}: {nodeRef: RefObject<HTMLDivElement | null>}) {
   const isHovered = useHover(nodeRef);
 
   return (

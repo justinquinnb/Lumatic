@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import {useState, useEffect, type RefObject} from "react";
 
-export function useHover(ref: React.RefObject<HTMLElement|null>) {
+export function useHover(ref: RefObject<HTMLElement|null>) {
   const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
